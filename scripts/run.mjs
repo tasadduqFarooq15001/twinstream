@@ -12,7 +12,7 @@ if (!hosted && !existsSync(".env")) {
   const hex = () => randomBytes(24).toString("hex");
   writeFileSync(".env", `# Made for this computer only. Never commit this file.\nDATABASE_URL=postgres://twinstream:${hex()}@127.0.0.1:${PORT}/twinstream\nPAYLOAD_SECRET=${hex()}\n`);
 }
-if (existsSync(".env")) process.loadEnvFile(".env");
+if (!hosted && existsSync(".env")) process.loadEnvFile(".env");
 const db = process.env.DATABASE_URL && new URL(process.env.DATABASE_URL);
 const node = (args) => { const r = spawnSync(process.execPath, args, { stdio: "inherit" }); if (r.status) process.exit(r.status); };
 const open = () => new Promise((ok) => { const s = net.connect(PORT, "127.0.0.1", () => { s.destroy(); ok(true); }); s.on("error", () => ok(false)); });
