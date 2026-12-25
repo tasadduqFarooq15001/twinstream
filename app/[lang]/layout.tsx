@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans, Noto_Nastaliq_Urdu, Readex_Pro } from "next/font/google";
+import { Montserrat, Noto_Nastaliq_Urdu, Readex_Pro } from "next/font/google";
 import { Header, Languages, SmoothScroll, WhatsApp } from "@/components/Chrome";
 import { Loader, LogoDefs } from "@/components/Logo";
 import { Footer } from "@/components/Parts";
@@ -8,7 +8,8 @@ import { siteUrl } from "@/content/site";
 import { dirOf, load, locales } from "@/lib/i18n";
 import "../globals.css";
 
-const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona" });
+// the typeface of the reel and of the line in the logo
+const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-latin" });
 const readex = Readex_Pro({ subsets: ["arabic"], variable: "--font-readex", preload: false });
 const nastaliq = Noto_Nastaliq_Urdu({ subsets: ["arabic"], variable: "--font-nastaliq", preload: false });
 
@@ -32,7 +33,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
     ...(settings.email && { email: settings.email }), ...(settings.social.length && { sameAs: settings.social.map((s) => s.url) }),
   };
   return (
-    <html lang={lang} dir={dirOf(lang)} className={`${mona.variable} ${readex.variable} ${nastaliq.variable}`} suppressHydrationWarning>
+    <html lang={lang} dir={dirOf(lang)} className={`${montserrat.variable} ${readex.variable} ${nastaliq.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: once }} />
       </head>

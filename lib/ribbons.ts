@@ -3,8 +3,8 @@
 // width, y and halfWidth are shares of the height. Scroll blends between poses.
 type P = readonly [number, number, number];
 type Pose = readonly [P[], P[], P[]];
-export type PoseName = "arch" | "flow" | "rows" | "logo" | "gather" | "wave" | "rise" | "braid" | "sweep";
-type Shape = Exclude<PoseName, "logo" | "rows">;
+export type PoseName = "arch" | "flow" | "off" | "rows" | "rowsIn" | "logo" | "gather" | "wave" | "rise" | "braid" | "sweep";
+type Shape = Exclude<PoseName, "logo" | "rows" | "rowsIn">;
 
 const zip = (x: number[], y: number[], w: number[]): P[] => x.map((v, i) => [v, y[i], w[i]]);
 const move = (p: P[], dx: number, dy: number, k = 1): P[] => p.map(([x, y, w]) => [x + dx, y + dy, w * k]);
@@ -19,6 +19,9 @@ const archB = zip([-0.14, -0.05, 0.05, 0.16, 0.3, 0.46, 0.64, 0.84, 1.12], [1.5,
 const flowB = zip([-0.12, 0.02, 0.15, 0.29, 0.44, 0.6, 0.76, 0.92, 1.12], [0.6, 0.44, 0.32, 0.26, 0.25, 0.27, 0.26, 0.2, 0.1], [0.07, 0.078, 0.082, 0.08, 0.076, 0.072, 0.068, 0.06, 0.05]);
 const gather = curve(0.1, 0.92, (u) => 0.62 - 0.3 * u + 0.05 * Math.sin(u * 5), (u) => 0.012 + 0.03 * Math.sin(u * Math.PI));
 
+// slipped away past the right edge
+const off = three((r) => curve(1.2, 2.3, (u) => 0.12 + r * 0.24 - u * 0.5, (u) => 0.002 + 0.07 * u));
+
 // page headers; k widens the ribbons for the shallow phone band
 const art = (k: number) => ({
   wave: three((r) => curve(-0.1, 1.12, (u) => 0.24 + r * 0.26 + 0.11 * Math.sin(u * 5.2 + r * 0.5), (u) => k * (0.075 + 0.045 * Math.sin(u * 3 + r)))),
@@ -31,12 +34,14 @@ const shapes: Record<"wide" | "band", Record<Shape, Pose>> = {
   wide: {
     arch: [archL, move(archL, 0.055, 0.25, 0.95), move(archL, 0.105, 0.5, 1.15)],
     flow: [flowL, move(flowL, 0.075, 0.2), move(flowL, 0.16, 0.42, 1.1)],
+    off,
     gather: [move(gather, 0, -0.12), gather, move(gather, 0, 0.13, 1.2)],
     ...art(1),
   },
   band: {
     arch: [archB, move(archB, 0.07, 0.24), move(archB, 0.14, 0.5, 1.2)],
     flow: [flowB, move(flowB, 0.03, 0.25), move(flowB, 0.02, 0.52, 1.15)],
+    off,
     gather: [move(gather, 0, -0.06, 0.6), move(gather, 0, 0, 0.6), move(gather, 0, 0.07, 0.7)],
     ...art(1.25),
   },
@@ -86,6 +91,10 @@ const cr = (a: number, b: number, c: number, d: number, t: number) =>
 
 export type Ribbons = {
   pose(from: PoseName, to: PoseName, k: number): void;
+  /** One ribbon sweeps across the whole frame, as between shots of the reel. */
+  wipe(ribbon: number, k: number): void;
+  /** The part of the canvas, in pixels from the top, that shapes are fitted to. */
+  region(top: number, height: number): void;
   logoBox(box: { x: number; y: number; scale: number }): void;
   rowsAt(y: number[], startX: number): void;
   draw(time: number, show?: number): void;
@@ -133,24 +142,31 @@ export function createRibbons(canvas: HTMLCanvasElement): Ribbons | null {
 
   let W = 1, H = 1, isBand = false, from: PoseName = "arch", to: PoseName = "arch", k = 0;
   let box = { x: 0, y: 0, scale: 1 };
-  let rows = [0.3, 0.55, 0.8], rowX = 0.5;
+  let rows = [0.3, 0.55, 0.8], rowX = 0.5, top = 0, tall = 0, solo = -1;
 
   const point = (name: PoseName, r: number, i: number): [number, number, number] => {
     if (name === "logo") {
       const [x, y, w] = logo[r][i];
       return [box.x + x * box.scale, box.y + y * box.scale, w * box.scale];
     }
-    if (name === "rows") {
+    if (solo === r) {
+      const v = i / 8, x = -1.5 + 2.75 * k + v * 1.4;
+      return [x * W, H * (0.53 + 0.17 * Math.sin(x * 3.3 - 0.7 + r * 0.9)), Math.min(H * 0.15, W * 0.3) * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, v))), 0.75)];
+    }
+    if (name === "rows" || name === "rowsIn") {
       // one ribbon enters from the side for each line of text
       const v = i / 8, w = Math.min(H * 0.06, (rows[1] - rows[0]) * 0.36);
-      return [W * (rowX + (1.12 - rowX) * v), rows[r] + Math.sin(v * 3.2 + r * 1.3) * w * 0.55, w * (0.05 + 0.95 * Math.min(1, v * 2.2))];
+      return [W * (rowX + (1.12 - rowX) * v + (name === "rowsIn" ? 0.75 : 0)), rows[r] + Math.sin(v * 3.2 + r * 1.3) * w * 0.55, w * (0.05 + 0.95 * Math.min(1, v * 2.2))];
     }
     const [x, y, w] = shapes[isBand ? "band" : "wide"][name][r][i];
-    return [x * W, y * H, w * H];
+    const h = tall || H;
+    return [x * W, top + y * h, w * h];
   };
 
   return {
-    pose(a, b, t) { from = a; to = b; k = t; },
+    pose(a, b, t) { from = a; to = b; k = t; solo = -1; },
+    wipe(r, t) { solo = r; k = t; from = to = "off"; },
+    region(y, h) { top = y; tall = h; },
     logoBox(b) { box = b; },
     rowsAt(y, startX) { rows = y; rowX = startX; },
     resize(band) {
@@ -170,6 +186,7 @@ export function createRibbons(canvas: HTMLCanvasElement): Ribbons | null {
       const flat = (from === "logo" ? 1 - k : 0) + (to === "logo" ? k : 0);
       gl.uniform1f(u.flatK, Math.max(0, flat * 2.5 - 1.5));
       for (let r = 0; r < 3; r++) {
+        if (solo >= 0 && r !== solo) continue;
         // ribbons follow each other slightly instead of moving as one block
         const e = Math.min(1, Math.max(0, k * 1.24 - r * 0.12));
         const s = e * e * (3 - 2 * e);
@@ -177,7 +194,9 @@ export function createRibbons(canvas: HTMLCanvasElement): Ribbons | null {
         for (let i = 0; i < 9; i++) {
           const a = point(from, r, i), b = point(to, r, i);
           const drift = Math.sin(time * 0.45 + i * 0.7 + r) * H * 0.008 * (1 - flat);
-          pts.push([a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s + drift, a[2] + (b[2] - a[2]) * s]);
+          // leaving ribbons thin out to a point at the tail
+          const tail = to === "off" && solo < 0 ? 1 + (Math.min(1, i / 3) - 1) * Math.min(1, s * 5) : 1;
+          pts.push([a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s + drift, (a[2] + (b[2] - a[2]) * s) * tail]);
         }
         const at = (f: number, c: number) => {
           const i = Math.min(7, Math.floor(f)), t = f - i;

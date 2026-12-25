@@ -1,9 +1,10 @@
 import { Fragment } from "react";
 import Link from "next/link";
-import { Mark, Wordmark } from "@/components/Logo";
-import { Arrow, Process, Streams } from "@/components/Parts";
+import { Mark, Tagline, Wordmark } from "@/components/Logo";
+import { Process, Streams } from "@/components/Parts";
 import { RibbonCanvas } from "@/components/RibbonCanvas";
-import { AdsScene, EditScene, PostsScene, SoftwareScene } from "@/components/Scenes";
+import { SoftwareScene } from "@/components/Scenes";
+import { Story } from "@/components/Story";
 import { Testimonials, WorkGrid } from "@/components/Work";
 import { load, pageMeta } from "@/lib/i18n";
 import { cardOf } from "@/lib/site";
@@ -14,16 +15,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   return { ...pageMeta(lang, "", t.meta.title, t.meta.description), title: { absolute: t.meta.title } };
 }
 
-const line = (x: string) => <span key={x} className="line"><span>{x} </span></span>;
-
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang, t, site } = await load(params);
   const showSaid = site.testimonials.length > 0 || process.env.NODE_ENV !== "production";
   const sections: Record<HomeSection, React.ReactNode> = {
     streams: <Streams t={t} lang={lang} services={site.services} />,
-    edit: <EditScene t={t} lang={lang} />,
-    posts: <PostsScene t={t} lang={lang} />,
-    ads: <AdsScene t={t} lang={lang} />,
     software: <SoftwareScene t={t} lang={lang} />,
     work: site.projects.length > 0 && (
       <section className="light pad">
@@ -48,30 +44,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   };
   return (
     <>
-      <section className="hero" data-scene>
-        <div className="hero-stage">
-          <div className="hero-copy wrap">
-            <div className="hero-heads">
-              <h1 className="display h-one">{t.hero.one.map(line)}<span className="gold">{t.hero.one2.map(line)}</span></h1>
-              <p className="display h-two" aria-hidden="true">{line(t.hero.two)}</p>
-            </div>
-            <div className="hero-more">
-              <p>{t.hero.sub}</p>
-              <Link className="btn" href={`/${lang}/contact`}>{t.nav.start}</Link>
-            </div>
-          </div>
-          <div className="hero-art">
-            <RibbonCanvas scene="hero" />
-            <div className="hero-rows wrap" aria-hidden="true">
-              {t.hero.rows.map((r) => <p key={r}><span data-row className="line"><span>{r}</span></span></p>)}
-            </div>
-          </div>
-          <nav className="split" aria-label={t.nav.services}>
-            <Link href={`/${lang}/services/video`}><b>{t.nav.video}</b><span>{t.hero.videoLine}</span><Arrow /></Link>
-            <Link href={`/${lang}/services/software`}><b>{t.nav.software}</b><span>{t.hero.softwareLine}</span><Arrow /></Link>
-          </nav>
-        </div>
-      </section>
+      <Story t={t} lang={lang} />
 
       {site.sections.map((s) => <Fragment key={s}>{sections[s]}</Fragment>)}
 
@@ -80,7 +53,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="closing-in">
           <div data-logo-target className="closing-mark"><Mark /></div>
           <div className="closing-name"><Wordmark /></div>
-          <h2>{t.closing.title}</h2>
+          <h2 className="sr-only">{t.closing.title}</h2>
+          <Tagline />
           <p>{t.cta.body}</p>
           <Link className="btn" href={`/${lang}/contact`}>{t.nav.start}</Link>
         </div>

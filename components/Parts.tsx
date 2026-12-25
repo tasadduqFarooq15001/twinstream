@@ -31,7 +31,7 @@ export function PageHead({ title, intro, pose, back, children }: { title: string
 export function Process({ t }: { t: Dict }) {
   return (
     <div className="process">
-      <h2 className="h2">{t.process.title}</h2>
+      <h2 className="display">{t.process.title}</h2>
       <ol className="steps">
         {t.process.steps.map((s) => (
           <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>
@@ -58,23 +58,28 @@ export function ServiceRows({ t, lang, services }: { t: Dict; lang: string; serv
   );
 }
 
-/** The two halves of the business, side by side. */
+/** Every service with its starting price, in the two halves of the business. */
 export function Streams({ t, lang, services }: { t: Dict; lang: string; services: Service[] }) {
   const side = (k: Path) => (
-    <div className={k === "video" ? "stream light" : "stream stream-dark"}>
-      <div className="stream-in">
-        <h2 className="h2">{k === "video" ? t.nav.video : t.nav.software}</h2>
-        <p>{t.streams[k]}</p>
-        <ul className="svc-list">
-          {services.filter((s) => s.path === k).map((s) => (
-            <li key={s.slug}><Link href={`/${lang}/services/${s.slug}`}><span>{s.name}</span><small>{t.pricing.from} <bdi>${s.from}</bdi></small><Arrow /></Link></li>
-          ))}
-        </ul>
-        <Link className="text-link" href={`/${lang}/services/${k}`}>{k === "video" ? t.streams.allVideo : t.streams.allSoftware}</Link>
-      </div>
+    <div>
+      <h3 className="h2">{k === "video" ? t.nav.video : t.nav.software}</h3>
+      <p>{t.streams[k]}</p>
+      <ul className="svc-list">
+        {services.filter((s) => s.path === k).map((s) => (
+          <li key={s.slug}><Link href={`/${lang}/services/${s.slug}`}><span>{s.name}</span><small>{t.pricing.from} <bdi>${s.from}</bdi></small><Arrow /></Link></li>
+        ))}
+      </ul>
+      <Link className="text-link" href={`/${lang}/services/${k}`}>{k === "video" ? t.streams.allVideo : t.streams.allSoftware}</Link>
     </div>
   );
-  return <section className="streams">{side("video")}{side("software")}</section>;
+  return (
+    <section className="light pad paths" id="services">
+      <div className="wrap">
+        <h2 className="display reveal">{t.streams.title}</h2>
+        <div className="paths-cols">{side("video")}{side("software")}</div>
+      </div>
+    </section>
+  );
 }
 
 /** Input, work, output for one service, carried by the three brand strokes. */

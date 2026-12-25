@@ -68,7 +68,7 @@ export type Settings = {
   plausible: string;
 };
 
-export const homeSections = ["streams", "edit", "posts", "ads", "software", "work", "testimonials", "process"] as const;
+export const homeSections = ["streams", "software", "work", "testimonials", "process"] as const;
 export type HomeSection = (typeof homeSections)[number];
 
 export type Site = {
