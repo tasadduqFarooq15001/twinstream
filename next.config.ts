@@ -6,8 +6,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/", destination: "/en", permanent: false },
-      // an address without a language, such as /pricing, opens in English
-      { source: "/:page((?!(?:en|ur|ar|admin|api|offline|_next)(?:/|$))[^/.]+)/:rest*", destination: "/en/:page/:rest*", permanent: false },
+      // an address without a language, such as /pricing, opens in English. Every folder in /public has to be listed here.
+      { source: "/:page((?!(?:en|ur|ar|admin|api|offline|media|brand|_next)(?:/|$))[^/.]+)/:rest*", destination: "/en/:page/:rest*", permanent: false },
     ];
   },
   async headers() {

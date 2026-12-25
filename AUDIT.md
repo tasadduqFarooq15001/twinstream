@@ -62,4 +62,4 @@ P1 blocks or confuses the client. P2 looks weak. P3 is polish.
 
 Built since the audit: reel story on the home page, CMS with roles and lead inbox, lead saving, testimonials, blog, terms, live chat, statistics with cookie question, offline page. Screenshots are in `docs/before` and `docs/after`. What still needs an account or content is in `NEEDS_FROM_TAHA.md`.
 
-Measured with a simulated slow phone: LCP 1.7 to 2.2 s (target 2.5), CLS under 0.001 (target 0.1), menu tap 184 to 264 ms (target 200, partly missed). No accessibility violations found by axe on 8 pages at 2 sizes. Real phones, Safari and Firefox were not tested.
+Measured with a simulated slow phone: LCP 1.3 to 2.2 s (target 2.5), CLS under 0.001 (target 0.1), menu tap 128 to 152 ms (target 200). No accessibility violations found by axe on 8 pages at 2 sizes. Real phones, Safari and Firefox were not tested.
