@@ -4,6 +4,7 @@ import { postgresAdapter } from "@payloadcms/db-postgres";
 import { resendAdapter } from "@payloadcms/email-resend";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 import { Leads } from "./cms/leads";
@@ -32,6 +33,15 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dir, "payload-types.ts") },
   ...(env.RESEND_API_KEY && env.LEADS_FROM && { email: resendAdapter({ apiKey: env.RESEND_API_KEY, defaultFromAddress: env.LEADS_FROM, defaultFromName: "TwinStream" }) }),
   plugins: [
+    // Files go to Vercel's own storage when it is connected, or to any S3 storage, or stay on this computer.
+    vercelBlobStorage({
+      enabled: !!env.BLOB_READ_WRITE_TOKEN && !env.S3_BUCKET,
+      alwaysInsertFields: true, // the same tables with and without it
+      token: env.BLOB_READ_WRITE_TOKEN || "",
+      clientUploads: true, // straight from the browser: Vercel refuses larger requests
+      addRandomSuffix: true,
+      collections: { media: { disablePayloadAccessControl: true } }, // public files, sent by the storage itself
+    }),
     s3Storage({
       enabled: !!env.S3_BUCKET,
       bucket: env.S3_BUCKET || "",
