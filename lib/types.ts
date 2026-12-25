@@ -1,6 +1,9 @@
 export type Path = "video" | "software";
 
+type Seo = { title?: string; description?: string };
+
 export type Service = {
+  seo?: Seo;
   slug: string;
   path: Path;
   from: number;
@@ -13,6 +16,7 @@ export type Service = {
 };
 
 export type Project = {
+  seo?: Seo;
   slug: string;
   service: string;
   kind: Path;

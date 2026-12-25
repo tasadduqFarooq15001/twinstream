@@ -4,18 +4,17 @@ import { Arrow, Cta } from "@/components/Parts";
 import { Compare, Testimonials } from "@/components/Work";
 import { siteUrl } from "@/content/site";
 import { load, pageMeta } from "@/lib/i18n";
+import { slugs } from "@/lib/site";
 
-export async function generateStaticParams({ params }: { params: { lang: string } }) {
-  const { site } = await load(Promise.resolve(params));
-  return site.projects.map((p) => ({ slug: p.slug }));
-}
+export const dynamicParams = true; // projects added in the CMS later
+export const generateStaticParams = () => slugs("projects");
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug]">) {
   const { lang, site } = await load(params);
   const { slug } = await params;
   const p = site.projects.find((x) => x.slug === slug);
   if (!p) notFound();
-  return pageMeta(lang, `/work/${slug}`, p.title, p.text);
+  return pageMeta(lang, `/work/${slug}`, p.seo?.title ?? p.title, p.seo?.description ?? p.text, p.poster);
 }
 
 export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[slug]">) {

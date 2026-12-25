@@ -1,9 +1,14 @@
+import { withPayload } from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/", destination: "/en", permanent: false }];
+    return [
+      { source: "/", destination: "/en", permanent: false },
+      // an address without a language, such as /pricing, opens in English
+      { source: "/:page((?!(?:en|ur|ar|admin|api|offline|_next)(?:/|$))[^/.]+)/:rest*", destination: "/en/:page/:rest*", permanent: false },
+    ];
   },
   async headers() {
     return [
@@ -25,4 +30,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig);

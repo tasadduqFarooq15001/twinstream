@@ -4,9 +4,10 @@ import { Arrow, Cta, Example, PageHead, Process, ServiceRows } from "@/component
 import { Testimonials, WorkCard } from "@/components/Work";
 import { siteUrl } from "@/content/site";
 import { load, pageMeta } from "@/lib/i18n";
-import { cardOf } from "@/lib/site";
+import { cardOf, slugs } from "@/lib/site";
 import type { PoseName } from "@/lib/ribbons";
 
+export const dynamicParams = true; // services added in the CMS later
 const hubs = ["video", "software"] as const;
 const hubOf = (s: string) => hubs.find((h) => h === s);
 const poses: PoseName[] = ["wave", "rise", "braid", "sweep"];
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services/[
   const hub = hubOf(slug), s = site.services.find((x) => x.slug === slug);
   if (hub) return pageMeta(lang, `/services/${slug}`, t.hubs[hub].title, t.hubs[hub].intro);
   if (!s) notFound();
-  return pageMeta(lang, `/services/${slug}`, s.name, `${s.short} ${s.who}`);
+  return pageMeta(lang, `/services/${slug}`, s.seo?.title ?? s.name, s.seo?.description ?? `${s.short} ${s.who}`);
 }
 
 export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
@@ -80,7 +81,4 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   );
 }
 
-export async function generateStaticParams({ params }: { params: { lang: string } }) {
-  const { site } = await load(Promise.resolve(params));
-  return [...hubs, ...site.services.map((s) => s.slug)].map((slug) => ({ slug }));
-}
+export const generateStaticParams = async () => [...hubs.map((slug) => ({ slug })), ...(await slugs("services"))];

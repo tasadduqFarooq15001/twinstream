@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
 import type { Path, Settings } from "@/lib/types";
 import type { NavService } from "./Chrome";
+import { track } from "./Tools";
 
 type Values = { path: Path | ""; service: string; budget: string; timeline: string; name: string; email: string; details: string; link: string; website: string };
 const blank: Values = { path: "", service: "", budget: "", timeline: "", name: "", email: "", details: "", link: "", website: "" };
@@ -55,9 +56,13 @@ export function LeadForm({ t, lang, services, settings }: Props) {
     if (bad) { form.querySelector<HTMLElement>(`[name="${bad}"]`)?.focus(); return; }
     if (step < 3) return go(step + 1);
     setStatus("sending");
+    let from: string[] = [];
+    try { from = JSON.parse(sessionStorage.getItem("ts-from") ?? "[]"); } catch { /* storage is blocked */ }
+    const clip = (i: number, n: number) => String(from[i] ?? "").slice(0, n);
     try {
-      const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, lang, source: document.referrer.slice(0, 500), query: location.search.slice(0, 500) }) });
+      const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, lang, source: clip(0, 500), landing: clip(1, 300), campaign: clip(2, 500) }) });
       moved.current = true;
+      if (r.ok) track("generate_lead");
       setStatus(r.ok ? "done" : r.status === 429 ? "rate" : "failed");
     } catch { setStatus("failed"); }
   };

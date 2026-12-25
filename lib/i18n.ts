@@ -19,7 +19,7 @@ export async function load(params: Promise<{ lang: string }>) {
   return { lang, ...(await getSite(lang, dicts[lang])) };
 }
 
-export function pageMeta(lang: Locale, path: string, title: string, description: string): Metadata {
+export function pageMeta(lang: Locale, path: string, title: string, description: string, image = "/brand/social.png"): Metadata {
   return {
     title,
     description,
@@ -27,7 +27,7 @@ export function pageMeta(lang: Locale, path: string, title: string, description:
       canonical: `/${lang}${path}`,
       languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])), "x-default": `/en${path}` },
     },
-    openGraph: { title, description, url: `/${lang}${path}`, siteName: "TwinStream", images: ["/brand/social.png"] },
+    openGraph: { title, description, url: `/${lang}${path}`, siteName: "TwinStream", images: [image] },
     twitter: { card: "summary_large_image" },
   };
 }
