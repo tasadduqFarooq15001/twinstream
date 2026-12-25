@@ -7,14 +7,12 @@ Everything below is already built. Each item starts working once the missing pie
 
 | Needed | Why | Where it goes |
 |---|---|---|
-| Vercel account sign-in | To publish the site | Done together |
-| Postgres database (Neon and Supabase have free plans) | The live CMS and leads | Vercel: `DATABASE_URL`, and a long random `PAYLOAD_SECRET` |
-| File storage (Cloudflare R2, Supabase Storage or S3) | Vercel does not keep uploaded files, so videos and pictures need their own storage | Vercel: the `S3_...` values |
+| Vercel Pro plan | The free Hobby plan is only for non-commercial sites | Vercel: Settings > Billing |
 | Email for leads, a Resend account and a domain | Leads are saved in the CMS without this, but nobody gets an email | Vercel: `RESEND_API_KEY`, `LEADS_TO`, `LEADS_FROM` |
 | Real starting prices | All 13 are samples between $20 and $30, including CRM/ERP | CMS > Services |
 | Public contact email | Shown in the menu and footer | CMS > Contact and tools |
 
-Create the first CMS account straight after publishing. Whoever registers first becomes Admin.
+The site, database (Neon, free plan) and file storage (Vercel Blob) are live since 25 December 2026.
 
 ## Content
 
