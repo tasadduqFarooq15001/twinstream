@@ -57,3 +57,9 @@ P1 blocks or confuses the client. P2 looks weak. P3 is polish.
 | PWA icon and manifest | Done; offline page missing |
 | Sitemap, robots, canonical, social image, Organization and Service schema | Done; Article and Video schema missing |
 | Forbidden design list | Clean |
+
+## Status, 25 December 2026
+
+Built since the audit: reel story on the home page, CMS with roles and lead inbox, lead saving, testimonials, blog, terms, live chat, statistics with cookie question, offline page. Screenshots are in `docs/before` and `docs/after`. What still needs an account or content is in `NEEDS_FROM_TAHA.md`.
+
+Measured with a simulated slow phone: LCP 1.7 to 2.2 s (target 2.5), CLS under 0.001 (target 0.1), menu tap 184 to 264 ms (target 200, partly missed). No accessibility violations found by axe on 8 pages at 2 sizes. Real phones, Safari and Firefox were not tested.

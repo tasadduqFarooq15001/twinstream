@@ -60,7 +60,11 @@ export function Header(props: NavProps) {
   }, [open]);
 
   // Phone menu: the back button closes it instead of leaving the page.
-  const showMenu = () => { dialog.current?.showModal(); history.pushState({ ...history.state, tsMenu: true }, ""); };
+  const showMenu = () => {
+    dialog.current?.showModal();
+    // after the menu is on screen: a history entry makes the router do work
+    requestAnimationFrame(() => setTimeout(() => { if (dialog.current?.open) history.pushState({ ...history.state, tsMenu: true }, ""); }));
+  };
   const hideMenu = () => { if (history.state?.tsMenu) history.back(); else dialog.current?.close(); };
   useEffect(() => {
     const pop = () => dialog.current?.close();
