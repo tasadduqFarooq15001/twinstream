@@ -1,72 +1,86 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cta, Process, ServiceRows } from "@/components/Parts";
+import { Arrow, Cta, Example, PageHead, Process, ServiceRows } from "@/components/Parts";
 import { Testimonials, WorkCard } from "@/components/Work";
-import { projects, services, siteUrl, testimonials } from "@/content/site";
+import { siteUrl } from "@/content/site";
 import { load, pageMeta } from "@/lib/i18n";
+import { cardOf } from "@/lib/site";
+import type { PoseName } from "@/lib/ribbons";
 
 const hubs = ["video", "software"] as const;
 const hubOf = (s: string) => hubs.find((h) => h === s);
-
-export const generateStaticParams = () => [...hubs, ...services.map((s) => s.slug)].map((slug) => ({ slug }));
+const poses: PoseName[] = ["wave", "rise", "braid", "sweep"];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services/[slug]">) {
-  const { lang, t } = await load(params);
+  const { lang, t, site } = await load(params);
   const { slug } = await params;
-  const hub = hubOf(slug), s = services.find((x) => x.slug === slug);
+  const hub = hubOf(slug), s = site.services.find((x) => x.slug === slug);
   if (hub) return pageMeta(lang, `/services/${slug}`, t.hubs[hub].title, t.hubs[hub].intro);
   if (!s) notFound();
-  const c = t.services[s.slug];
-  return pageMeta(lang, `/services/${slug}`, c.name, `${c.short} ${c.problem}`);
+  return pageMeta(lang, `/services/${slug}`, s.name, `${s.short} ${s.who}`);
 }
 
-export default async function Service({ params }: PageProps<"/[lang]/services/[slug]">) {
-  const { lang, t } = await load(params);
+export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
+  const { lang, t, site } = await load(params);
   const { slug } = await params;
+  const pick = { work: t.work, nav: t.nav, testimonials: t.testimonials };
   const hub = hubOf(slug);
-  if (hub)
+  if (hub) {
+    const other = hub === "video" ? "software" : "video";
+    const work = site.projects.filter((p) => p.kind === hub).slice(0, 3);
     return (
       <>
-        <section className="page-head"><div className="wrap"><h1 className="display">{t.hubs[hub].title}</h1><p className="lede">{t.hubs[hub].intro}</p></div></section>
-        <section className="light pad"><div className="wrap"><ServiceRows t={t} lang={lang} path={hub} /></div></section>
+        <PageHead title={t.hubs[hub].title} intro={t.hubs[hub].intro} pose={hub === "video" ? "sweep" : "braid"}>
+          <Link className="btn" href={`/${lang}/contact`}>{t.nav.start}</Link>
+        </PageHead>
+        <section className="light pad"><div className="wrap"><ServiceRows t={t} lang={lang} services={site.services.filter((s) => s.path === hub)} /></div></section>
+        {work.length > 0 && (
+          <section className="pad"><div className="wrap">
+            <div className="row-head"><h2 className="h2">{t.service.work}</h2><Link className="text-link" href={`/${lang}/work`}>{t.work.view}</Link></div>
+            <div className="trio">{work.map((p) => <WorkCard key={p.slug} p={cardOf(p, site)} t={pick} lang={lang} />)}</div>
+          </div></section>
+        )}
+        <Link className="crossover" href={`/${lang}/services/${other}`}><span className="wrap"><b className="h2">{t.hubs[other].title}</b><Arrow /></span></Link>
         <Cta t={t} lang={lang} />
       </>
     );
+  }
 
-  const s = services.find((x) => x.slug === slug);
+  const i = site.services.findIndex((x) => x.slug === slug), s = site.services[i];
   if (!s) notFound();
-  const c = t.services[s.slug];
-  const work = projects.filter((p) => p.service === s.slug);
-  const said = testimonials.filter((x) => x.service === s.slug);
-  const related = services.filter((x) => x.path === s.path && x.slug !== s.slug).slice(0, 4);
-  const schema = { "@context": "https://schema.org", "@type": "Service", name: c.name, description: c.short, provider: { "@type": "Organization", name: "TwinStream", url: siteUrl }, areaServed: ["GB", "US", "EU", "AU"] };
+  const work = site.projects.filter((p) => p.service === s.slug);
+  const said = site.testimonials.filter((x) => x.service === s.slug);
+  const related = site.services.filter((x) => x.path === s.path && x.slug !== s.slug).slice(0, 4);
+  const schema = { "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.short, provider: { "@type": "Organization", name: "TwinStream", url: siteUrl }, areaServed: ["GB", "US", "EU", "AU"] };
   return (
     <>
-      <section className="page-head">
-        <div className="wrap">
-          <Link className="text-link" href={`/${lang}/services/${s.path}`}>{t.hubs[s.path].title}</Link>
-          <h1 className="display">{c.name}</h1>
-          <p className="lede">{c.short}</p>
-          <div className="head-act"><Link className="btn" href={`/${lang}/contact?service=${s.slug}`}>{t.nav.start}</Link><p>{t.service.price} <bdi>${s.from}</bdi></p></div>
+      <PageHead title={s.name} intro={s.short} pose={poses[i % 4]} back={{ href: `/${lang}/services/${s.path}`, label: t.hubs[s.path].title }}>
+        <div className="head-act"><Link className="btn" href={`/${lang}/contact?service=${s.slug}`}>{t.nav.start}</Link><p>{t.service.price} <bdi>${s.from}</bdi></p></div>
+      </PageHead>
+      <section className="light pad">
+        <div className="wrap fit">
+          <div><h2 className="h3">{t.service.who}</h2><p className="big">{s.who}</p></div>
+          <div><h2 className="h3">{t.service.problem}</h2><p>{s.problem}</p></div>
+          <div><h2 className="h3">{t.service.gets}</h2><ul className="gets">{s.gets.map((g) => <li key={g}>{g}</li>)}</ul></div>
         </div>
       </section>
-      <section className="light pad">
+      {s.example.length === 3 && <Example t={t} steps={s.example} />}
+      {work.length > 0 && <section className="pad work-band"><div className="wrap"><h2 className="h2">{t.service.work}</h2><div className="trio">{work.slice(0, 3).map((p) => <WorkCard key={p.slug} p={cardOf(p, site)} t={pick} lang={lang} />)}</div></div></section>}
+      {said.length > 0 && <section className="pad"><div className="wrap"><h2 className="h2">{t.testimonials.title}</h2><Testimonials t={pick} items={said} /></div></section>}
+      <section className="light pad"><div className="wrap"><Process t={t} /></div></section>
+      <section className="pad">
         <div className="wrap duo">
-          <div><h2 className="h3">{t.service.problem}</h2><p className="big">{c.problem}</p></div>
-          <div><h2 className="h3">{t.service.gets}</h2><ul className="gets">{c.gets.map((g) => <li key={g}>{g}</li>)}</ul></div>
-        </div>
-      </section>
-      {work.length > 0 && <section className="pad"><div className="wrap"><h2 className="h2">{t.service.work}</h2><div className="work-one">{work.map((p) => <WorkCard key={p.slug} p={p} t={t} lang={lang} />)}</div></div></section>}
-      {said.length > 0 && <section className="pad"><div className="wrap"><h2 className="h2">{t.testimonials.title}</h2><Testimonials t={t} items={said} /></div></section>}
-      <section className="pad"><div className="wrap"><Process t={t} /></div></section>
-      <section className="light pad">
-        <div className="wrap duo">
-          <div><h2 className="h2">{t.service.faq}</h2><div className="faqs">{t.service.faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div>
-          <div><h2 className="h2">{t.service.related}</h2><ul className="svc-list">{related.map((r) => <li key={r.slug}><Link href={`/${lang}/services/${r.slug}`}><span>{t.services[r.slug].name}</span></Link></li>)}</ul></div>
+          <div><h2 className="h2">{t.service.faq}</h2><div className="faqs">{site.faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div>
+          <div><h2 className="h2">{t.service.related}</h2><ul className="svc-list">{related.map((r) => <li key={r.slug}><Link href={`/${lang}/services/${r.slug}`}><span>{r.name}</span><Arrow /></Link></li>)}</ul></div>
         </div>
       </section>
       <Cta t={t} lang={lang} service={s.slug} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     </>
   );
+}
+
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  const { site } = await load(Promise.resolve(params));
+  return [...hubs, ...site.services.map((s) => s.slug)].map((slug) => ({ slug }));
 }

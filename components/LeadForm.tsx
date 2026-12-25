@@ -1,13 +1,17 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
-import { services, type Path } from "@/content/site";
+import type { Path, Settings } from "@/lib/types";
+import type { NavService } from "./Chrome";
 
 type Values = { path: Path | ""; service: string; budget: string; timeline: string; name: string; email: string; details: string; link: string; website: string };
 const blank: Values = { path: "", service: "", budget: "", timeline: "", name: "", email: "", details: "", link: "", website: "" };
 type Errors = Partial<Record<keyof Values, string>>;
 
-export function LeadForm({ t, lang }: { t: Dict; lang: string }) {
+type Props = { t: Pick<Dict, "contact" | "nav" | "work">; lang: string; services: NavService[]; settings: Pick<Settings, "calendar"> };
+
+export function LeadForm({ t, lang, services, settings }: Props) {
   const c = t.contact;
   const [step, setStep] = useState(0);
   const [v, setV] = useState<Values>(blank);
@@ -21,7 +25,7 @@ export function LeadForm({ t, lang }: { t: Dict; lang: string }) {
     const s = services.find((x) => x.slug === new URLSearchParams(location.search).get("service"));
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (s) { setV((o) => ({ ...o, path: s.path, service: s.slug })); setStep(2); }
-  }, []);
+  }, [services]);
   useEffect(() => { if (moved.current) head.current?.focus(); }, [step, status]);
 
   const set = (k: keyof Values, val: string) => {
@@ -59,16 +63,21 @@ export function LeadForm({ t, lang }: { t: Dict; lang: string }) {
   };
 
   if (status === "done")
-    return <div className="form-done" role="status"><h2 ref={head} tabIndex={-1} className="h2">{c.doneTitle}</h2><p>{c.doneBody}</p></div>;
+    return <div className="form-done" role="status"><h2 ref={head} tabIndex={-1} className="h2">{c.doneTitle}</h2><p>{c.doneBody}</p>
+      <div className="form-actions">
+        {settings.calendar && <a className="btn" href={settings.calendar}>{c.book}</a>}
+        <Link className="btn btn-line" href={`/${lang}/work`}>{t.nav.work}</Link>
+      </div>
+    </div>;
 
-  const Choice = ({ name, options, label }: { name: "path" | "service" | "budget" | "timeline"; options: [string, string][]; label: string }) => (
+  const Choice = ({ name, options, label }: { name: "path" | "service" | "budget" | "timeline"; options: [string, string, string?][]; label: string }) => (
     <fieldset aria-describedby={err[name] ? `e-${name}` : undefined}>
       <legend className={step < 2 ? "sr-only" : ""}>{label}</legend>
       <div className="choices">
-        {options.map(([val, text]) => (
-          <label key={val} className="choice">
+        {options.map(([val, text, note]) => (
+          <label key={val} className={note ? "choice choice-big" : "choice"}>
             <input type="radio" name={name} value={val} checked={v[name] === val} onChange={() => set(name, val)} />
-            <span>{text}</span>
+            <span><b>{text}</b>{note && <small>{note}</small>}</span>
           </label>
         ))}
       </div>
@@ -91,8 +100,8 @@ export function LeadForm({ t, lang }: { t: Dict; lang: string }) {
       <p className="form-step">{c.step} {step + 1} {c.of} 4</p>
       <div className="form-bar" aria-hidden="true"><i style={{ transform: `scaleX(${(step + 1) / 4})` }} /></div>
       <h2 ref={head} tabIndex={-1} className="h2">{[c.q1, c.q2, c.q3, c.q4][step]}</h2>
-      {step === 0 && Choice({ name: "path", label: c.q1, options: [["video", t.nav.video], ["software", t.nav.software]] })}
-      {step === 1 && Choice({ name: "service", label: c.q2, options: [...services.filter((s) => s.path === v.path).map((s) => [s.slug, t.services[s.slug].name] as [string, string]), ["unsure", c.unsure]] })}
+      {step === 0 && Choice({ name: "path", label: c.q1, options: [["video", t.nav.video, c.pathVideo], ["software", t.nav.software, c.pathSoftware]] })}
+      {step === 1 && Choice({ name: "service", label: c.q2, options: [...services.filter((s) => s.path === v.path).map((s) => [s.slug, s.name] as [string, string]), ["unsure", c.unsure]] })}
       {step === 2 && (<>
         {Choice({ name: "budget", label: c.budget, options: c.budgets.map((b, i) => [String(i), b]) })}
         {Choice({ name: "timeline", label: c.timeline, options: c.timelines.map((b, i) => [String(i), b]) })}

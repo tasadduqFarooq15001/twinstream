@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getSite } from "./site";
 import { en, type Dict } from "@/content/en";
 import { ur } from "@/content/ur";
 import { ar } from "@/content/ar";
@@ -15,7 +16,7 @@ export const dirOf = (l: Locale) => (l === "en" ? "ltr" : "rtl");
 export async function load(params: Promise<{ lang: string }>) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  return { lang, t: dicts[lang] };
+  return { lang, ...(await getSite(lang, dicts[lang])) };
 }
 
 export function pageMeta(lang: Locale, path: string, title: string, description: string): Metadata {

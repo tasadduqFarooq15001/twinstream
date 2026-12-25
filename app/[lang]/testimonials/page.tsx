@@ -1,18 +1,21 @@
-import { Cta } from "@/components/Parts";
+import { notFound } from "next/navigation";
+import { Cta, PageHead } from "@/components/Parts";
 import { Testimonials } from "@/components/Work";
-import { testimonials } from "@/content/site";
 import { load, pageMeta } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/testimonials">) {
   const { lang, t } = await load(params);
-  return { ...pageMeta(lang, "/testimonials", t.nav.testimonials, t.testimonials.intro), robots: testimonials.length ? undefined : { index: false } };
+  return pageMeta(lang, "/testimonials", t.nav.testimonials, t.testimonials.title);
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/testimonials">) {
-  const { lang, t } = await load(params);
+  const { lang, t, site } = await load(params);
+  // Nothing to show yet: keep the live site free of empty frames.
+  if (!site.testimonials.length && process.env.NODE_ENV === "production") notFound();
   return (
     <>
-      <section className="page-head"><div className="wrap"><h1 className="display">{t.testimonials.title}</h1><p className="lede">{t.testimonials.intro}</p><Testimonials t={t} items={testimonials} /></div></section>
+      <PageHead title={t.testimonials.title} pose="wave" />
+      <section className="pad-s"><div className="wrap"><Testimonials t={{ work: t.work, nav: t.nav, testimonials: t.testimonials }} items={site.testimonials} /></div></section>
       <Cta t={t} lang={lang} />
     </>
   );

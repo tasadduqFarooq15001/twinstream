@@ -12,6 +12,6 @@ export default function NotFound() {
   const key = lang === "ur" || lang === "ar" ? lang : "en";
   const c = copy[key];
   return (
-    <section className="page-head"><div className="wrap"><h1 className="display">{c.title}</h1><p className="lede">{c.body}</p><Link className="btn" href={`/${key}`}>{c.cta}</Link></div></section>
+    <section className="contact"><div className="wrap"><h1 className="display">{c.title}</h1><p className="lede">{c.body}</p><Link className="btn" href={`/${key}`}>{c.cta}</Link></div></section>
   );
 }

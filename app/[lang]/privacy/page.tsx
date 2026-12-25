@@ -7,10 +7,5 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/privacy">)
 
 export default async function Privacy({ params }: PageProps<"/[lang]/privacy">) {
   const { t } = await load(params);
-  return (
-    <>
-      <section className="page-head"><div className="wrap"><h1 className="display">{t.privacy.title}</h1></div></section>
-      <section className="light pad"><div className="wrap prose small">{t.privacy.body.map((p) => <p key={p}>{p}</p>)}</div></section>
-    </>
-  );
+  return <section className="light plain"><div className="wrap prose small"><h1 className="display">{t.privacy.title}</h1>{t.privacy.body.map((p) => <p key={p}>{p}</p>)}</div></section>;
 }

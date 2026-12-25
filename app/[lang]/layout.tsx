@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Mona_Sans, Noto_Nastaliq_Urdu, Readex_Pro } from "next/font/google";
-import Link from "next/link";
-import { Header, SmoothScroll, WhatsApp } from "@/components/Chrome";
-import { Loader, LogoDefs, Mark } from "@/components/Logo";
+import { Header, Languages, SmoothScroll, WhatsApp } from "@/components/Chrome";
+import { Loader, LogoDefs } from "@/components/Logo";
+import { Footer } from "@/components/Parts";
 import { RefreshOnFonts } from "@/components/Scenes";
-import { site, siteUrl } from "@/content/site";
+import { siteUrl } from "@/content/site";
 import { dirOf, load, locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -14,7 +14,7 @@ const nastaliq = Noto_Nastaliq_Urdu({ subsets: ["arabic"], variable: "--font-nas
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
-export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark", viewportFit: "cover" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { t } = await load(params);
@@ -25,8 +25,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 const once = `try{if(sessionStorage.getItem("ts-open"))document.documentElement.classList.add("seen");else sessionStorage.setItem("ts-open","1")}catch(e){}`;
 
 export default async function Layout({ children, params }: LayoutProps<"/[lang]">) {
-  const { lang, t } = await load(params);
-  const org = { "@context": "https://schema.org", "@type": "Organization", name: site.name, url: siteUrl, logo: `${siteUrl}/brand/logo.svg`, areaServed: ["GB", "US", "EU", "AU"] };
+  const { lang, t, site } = await load(params);
+  const { settings } = site;
+  const org = {
+    "@context": "https://schema.org", "@type": "Organization", name: "TwinStream", url: siteUrl, logo: `${siteUrl}/brand/logo.svg`, areaServed: ["GB", "US", "EU", "AU"],
+    ...(settings.email && { email: settings.email }), ...(settings.social.length && { sameAs: settings.social.map((s) => s.url) }),
+  };
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${mona.variable} ${readex.variable} ${nastaliq.variable}`} suppressHydrationWarning>
       <head>
@@ -36,26 +40,16 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
         <a className="skip" href="#main">{t.nav.skip}</a>
         <LogoDefs />
         <Loader />
-        <Header t={t.nav} lang={lang} />
+        <Header
+          t={t.nav}
+          lang={lang}
+          services={site.services.map(({ slug, path, name }) => ({ slug, path, name }))}
+          contact={{ whatsapp: settings.whatsapp, email: settings.email, whatsappLabel: t.whatsapp }}
+          allLabels={{ video: t.streams.allVideo, software: t.streams.allSoftware }}
+        />
         <main id="main" tabIndex={-1}>{children}</main>
-        <footer className="footer">
-          <div className="wrap footer-in">
-            <Mark className="footer-mark" />
-            <p>{t.footer.line}</p>
-            <nav aria-label={site.name}>
-              <Link href={`/${lang}/services/video`}>{t.nav.video}</Link>
-              <Link href={`/${lang}/services/software`}>{t.nav.software}</Link>
-              <Link href={`/${lang}/work`}>{t.nav.work}</Link>
-              <Link href={`/${lang}/testimonials`}>{t.nav.testimonials}</Link>
-              <Link href={`/${lang}/pricing`}>{t.nav.pricing}</Link>
-              <Link href={`/${lang}/about`}>{t.nav.about}</Link>
-              <Link href={`/${lang}/contact`}>{t.nav.contact}</Link>
-              <Link href={`/${lang}/privacy`}>{t.nav.privacy}</Link>
-            </nav>
-            <small>TwinStream. {t.footer.rights}</small>
-          </div>
-        </footer>
-        <WhatsApp label={t.whatsapp} text={t.whatsappText} />
+        <Footer t={t} lang={lang} site={site} languages={<Languages lang={lang} label={t.nav.language} />} />
+        <WhatsApp number={settings.whatsapp} label={t.whatsapp} text={t.whatsappText} />
         <SmoothScroll />
         <RefreshOnFonts />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />

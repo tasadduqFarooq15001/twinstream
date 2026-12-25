@@ -11,28 +11,18 @@ const cuts = [0, 0.225, 0.415, 0.61, 0.785, 1]; // where the reel's own scenes c
 const thumbs = [6, 22, 36, 54, 72];
 const frame = (n: number) => `/media/seq/${String(n).padStart(3, "0")}.webp`;
 
-/** Clipped images never count as visible, so lazy loading stalls. Load them a screen or two early. */
-function warm(el: HTMLElement) {
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    el.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
-    io.disconnect();
-  }, { rootMargin: "200% 0px" });
-  io.observe(el);
-  return () => io.disconnect();
-}
-
 /** Pinned scene: scroll moves the playhead through our own reel. */
 export function EditScene({ t, lang }: Props) {
   const ref = useRef<HTMLElement>(null);
   useScene(ref, (el) => {
+    if (window.innerHeight < 500) return; // landscape phones: a still frame, no pinning
     const canvas = el.querySelector<HTMLCanvasElement>(".cut")!;
     const g = canvas.getContext("2d", { alpha: false })!;
     const line = el.querySelector<HTMLElement>(".wipe")!;
     const head = el.querySelector<HTMLElement>(".playhead")!;
     const track = head.parentElement!;
     const clips = [...el.querySelectorAll<HTMLElement>(".clip")];
-    const small = window.innerWidth < 760;
+    const small = window.innerWidth < 900;
     const step = small ? 2 : 1; // phones use every second frame, at a smaller size
     canvas.width = small ? 420 : 640;
     canvas.height = small ? 513 : 782;
@@ -79,7 +69,7 @@ export function EditScene({ t, lang }: Props) {
       const worker = async () => {
         for (let i = order.shift(); i !== undefined && live; i = order.shift()) {
           try {
-            const blob = await (await fetch(frame(i + 1))).blob();
+            const blob = await (await fetch(frame(i + 1), { priority: "low" })).blob();
             const bmp = await createImageBitmap(blob, { resizeWidth: canvas.width, resizeHeight: canvas.height });
             if (!live) return bmp.close();
             frames[i] = bmp;
@@ -115,8 +105,9 @@ export function EditScene({ t, lang }: Props) {
         </div>
         <div className="timeline" dir="ltr" aria-hidden="true">
           {t.edit.clips.map((c, i) => (
-            <div key={c} className="clip" style={{ flexGrow: cuts[i + 1] - cuts[i], backgroundImage: `url(${frame(thumbs[i])})` }}>
+            <div key={c} className="clip" style={{ flexGrow: cuts[i + 1] - cuts[i] }}>
               <span>{c}</span>
+              <i style={{ backgroundImage: `url(${frame(thumbs[i])})` }} />
             </div>
           ))}
           <div className="playhead" />
@@ -134,7 +125,6 @@ export function PostsScene({ t, lang }: Props) {
       .to(".tile:not(.lead)", { opacity: 0.45, duration: 0.3 })
       .fromTo(".tile.lead", { scale: 1 }, { scale: 1.22, duration: 0.3, ease: "power2.out" }, "<")
       .from(".posted", { opacity: 0, y: 14, duration: 0.15 });
-    return warm(el);
   });
   return (
     <section ref={ref} className="posts light">
@@ -183,7 +173,6 @@ export function AdsScene({ t, lang }: Props) {
     const paint = () => draw(c, s.p);
     gsap.to(s, { p: 1, ease: "none", onUpdate: paint, scrollTrigger: { trigger: c, start: "top 70%", end: "bottom 75%", scrub: 0.5, onRefresh: paint } });
     paint();
-    return warm(el);
   });
   return (
     <section ref={ref} className="ads">
