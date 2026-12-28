@@ -6,7 +6,7 @@ import { listPosts } from "@/lib/posts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/blog">) {
   const { lang, t } = await load(params);
-  return pageMeta(lang, "/blog", t.blog.title, t.blog.intro);
+  return pageMeta(lang, "/blog", ...t.seo.blog);
 }
 
 export default async function Blog({ params }: PageProps<"/[lang]/blog">) {

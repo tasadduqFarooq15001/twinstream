@@ -19,8 +19,8 @@ export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark", viewportFit: "cover" };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { t } = await load(params);
-  return { metadataBase: new URL(siteUrl), title: { default: t.meta.title, template: "%s | TwinStream" }, description: t.meta.description, manifest: "/manifest.webmanifest" };
+  const { t, site: { settings: s } } = await load(params);
+  return { ...((s.google || s.bing) && { verification: { ...(s.google && { google: s.google }), ...(s.bing && { other: { "msvalidate.01": s.bing } }) } }), metadataBase: new URL(siteUrl), title: { default: t.meta.title, template: "%s | TwinStream" }, description: t.meta.description, manifest: "/manifest.webmanifest" };
 }
 
 // Marks the session before first paint, so the opening animation shows once.
@@ -31,7 +31,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
   const { lang, t, site } = await load(params);
   const { settings } = site;
   const org = {
-    "@context": "https://schema.org", "@type": "Organization", name: "TwinStream", url: siteUrl, logo: `${siteUrl}/brand/logo.svg`, areaServed: ["GB", "US", "EU", "AU"],
+    "@context": "https://schema.org", "@type": "Organization", "@id": `${siteUrl}/#org`, name: "TwinStream", description: t.facts, url: siteUrl, logo: `${siteUrl}/brand/logo.svg`, areaServed: ["GB", "US", "EU", "AU"],
     ...(settings.email && { email: settings.email }), ...(settings.social.length && { sameAs: settings.social.map((s) => s.url) }),
   };
   return (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dict } from "@/content/en";
 import type { PoseName } from "@/lib/ribbons";
+import { longDate } from "@/lib/date";
 import type { Path, Service, Site } from "@/lib/types";
 import { Mark, Wordmark } from "./Logo";
 import { RibbonCanvas } from "./RibbonCanvas";
@@ -114,6 +115,23 @@ export function Cta({ t, lang, service }: { t: Dict; lang: string; service?: str
         </div>
       </div>
     </section>
+  );
+}
+
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
+
+/** Marketplace profiles, as plain links with the date someone last checked them. */
+export function FindUs({ t, lang, site }: { t: Dict; lang: string; site: Site }) {
+  const list = site.settings.profiles;
+  if (!list.length) return null;
+  return (
+    <section className="pad"><div className="wrap"><h2 className="h2">{t.findUs.title}</h2>
+      <ul className="find">{list.map((p) => (
+        <li key={p.url}><a href={p.url} target="_blank" rel="noopener">{p.name}</a><p>{p.line}</p>{p.checked && <small>{t.findUs.checked} <time dateTime={p.checked}>{longDate(lang, p.checked)}</time></small>}</li>
+      ))}</ul>
+    </div></section>
   );
 }
 

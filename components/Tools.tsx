@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/en";
+import { channelOf } from "@/lib/channel";
 
 type Tawk = Record<string, unknown> & {
   onLoad?: () => void; onChatMinimized?: () => void; onChatEnded?: () => void; onUnreadCountChanged?: (n: number) => void;
@@ -19,7 +20,16 @@ const add = (src: string, data: Record<string, string> = {}) => new Promise<void
 });
 
 /** Counted by whichever statistics tool is switched on. */
-export const track = (event: "generate_lead") => { window.gtag?.("event", event); window.plausible?.(event); };
+type Event = "generate_lead" | "whatsapp_click" | "call_click" | "email_click" | "ai_visit";
+export const track = (event: Event) => { window.gtag?.("event", event); window.plausible?.(event); };
+
+/** One event per visit that began in an AI assistant. Its own channel in the reports. */
+function countAi() {
+  try {
+    const [from, , tags] = JSON.parse(sessionStorage.getItem("ts-from") ?? "[]");
+    if (channelOf(from ?? "", tags ?? "", location.hostname) === "AI" && !sessionStorage.getItem("ts-ai")) { sessionStorage.setItem("ts-ai", "1"); track("ai_visit"); }
+  } catch { /* storage is blocked */ }
+}
 
 type Props = { tawk: string; ga: string; plausible: string; chat: string; chatFailed: string; consent: Dict["consent"] };
 
@@ -54,6 +64,7 @@ export function Tools({ tawk, ga, plausible, chat, chatFailed, consent }: Props)
       window.gtag = function () { window.dataLayer!.push(arguments); };
       window.gtag("js", new Date());
       window.gtag("config", ga);
+      countAi();
       add(`https://www.googletagmanager.com/gtag/js?id=${ga}`).catch(() => {});
     }
   }, [tawk, ga, loadChat]);
@@ -62,7 +73,7 @@ export function Tools({ tawk, ga, plausible, chat, chatFailed, consent }: Props)
   useEffect(() => {
     if (!tawk && !ga && !plausible) return;
     const start = () => {
-      if (plausible && !document.querySelector("script[data-domain]")) add("https://plausible.io/js/script.js", { domain: plausible }).catch(() => {});
+      if (plausible && !document.querySelector("script[data-domain]")) add("https://plausible.io/js/script.js", { domain: plausible }).then(countAi, () => {});
       if (saved() === "yes") allowAll();
       else if (saved() === null && (tawk || ga)) setAsk(true);
     };
@@ -82,6 +93,15 @@ export function Tools({ tawk, ga, plausible, chat, chatFailed, consent }: Props)
     io.observe(film);
     return () => io.disconnect();
   }, [path]);
+  // Clicks on WhatsApp, phone and email links, on every page.
+  useEffect(() => {
+    const on = (e: MouseEvent) => {
+      const h = (e.target as Element).closest?.("a")?.href ?? "";
+      if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) track("whatsapp_click"); else if (h.startsWith("tel:")) track("call_click"); else if (h.startsWith("mailto:")) track("email_click");
+    };
+    document.addEventListener("click", on);
+    return () => document.removeEventListener("click", on);
+  }, []);
   // Lets the person answering the chat see where the visitor is.
   useEffect(() => { window.Tawk_API?.addEvent?.("page", { path }, () => {}); }, [path]);
 

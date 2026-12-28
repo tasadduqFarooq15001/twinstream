@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ar } from "@/content/ar";
 import { en } from "@/content/en";
 import { ur } from "@/content/ur";
+import { channelOf } from "@/lib/channel";
 import { hasDb } from "@/lib/db";
 import { cms } from "@/lib/site";
 
@@ -72,7 +73,7 @@ export async function POST(req: Request) {
       if (recent.totalDocs >= 3) return Response.json({ ok: false }, { status: 429 });
       const saved = await payload.create({
         collection: "leads",
-        data: { status: "new", name: l.name, email: l.email, path: l.path, service: l.service, budget: en.contact.budgets[+l.budget], timeline: en.contact.timelines[+l.timeline], details: l.details, link: l.link, lang: l.lang, source: l.source, landing: l.landing, campaign: l.campaign },
+        data: { status: "new", name: l.name, email: l.email, path: l.path, service: l.service, budget: en.contact.budgets[+l.budget], timeline: en.contact.timelines[+l.timeline], details: l.details, link: l.link, lang: l.lang, channel: channelOf(l.source, l.campaign, new URL(req.url).hostname), source: l.source, landing: l.landing, campaign: l.campaign },
       });
       if (canMail) {
         const [team] = await Promise.all([mailTeam(l), mailClient(l)]);

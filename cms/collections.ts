@@ -58,7 +58,9 @@ export const Services: CollectionConfig = {
     { name: "short", label: "What it is, in one line", type: "text", required: true, localized: true },
     { name: "who", label: "Who it is for", type: "textarea", required: true, localized: true },
     { name: "problem", label: "The problem it solves", type: "textarea", required: true, localized: true },
+    { name: "answer", label: "Direct answer, 2 or 3 sentences", type: "textarea", localized: true, admin: { description: "What the service is, for whom, and what they get. Shown at the top of the page and used by search and AI tools." } },
     lines("gets", "What the client receives"),
+    { name: "faqs", label: "Questions about this service", type: "array", localized: true, admin: { description: "Shown above the general questions." }, fields: [{ name: "q", label: "Question", type: "text", required: true }, { name: "a", label: "Answer", type: "textarea", required: true }] },
     { name: "example", label: "A real example", type: "group", fields: [
       { name: "start", label: "It starts with", type: "text", localized: true },
       { name: "work", label: "We take care of", type: "text", localized: true },
@@ -160,6 +162,9 @@ export const Posts: CollectionConfig = {
   fields: [
     slug,
     { name: "publishedAt", label: "Date", type: "date", required: true, defaultValue: () => new Date().toISOString(), admin: { position: "sidebar" } },
+    { name: "author", label: "Author", type: "text", admin: { position: "sidebar", description: "The real person who wrote or checked it." } },
+    { name: "service", label: "Related service", type: "relationship", relationTo: "services", admin: { position: "sidebar" } },
+    { name: "project", label: "Example from our work", type: "relationship", relationTo: "projects", admin: { position: "sidebar" } },
     { name: "title", type: "text", required: true, localized: true },
     { name: "excerpt", label: "Short summary", type: "textarea", required: true, localized: true },
     { name: "cover", type: "upload", relationTo: "media", filterOptions: { mimeType: { contains: "image" } } },

@@ -5,7 +5,7 @@ const locked = { access: { update: () => false }, admin: { readOnly: true } } as
 
 // A cell that starts with one of these runs as a formula in Excel.
 const cell = (v: unknown) => { const s = String(v ?? ""); return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replaceAll('"', '""')}"`; };
-const columns = ["createdAt", "status", "name", "email", "path", "service", "budget", "timeline", "details", "link", "lang", "source", "landing", "campaign", "notes"] as const;
+const columns = ["createdAt", "status", "name", "email", "path", "service", "budget", "timeline", "details", "link", "lang", "channel", "source", "landing", "campaign", "notes"] as const;
 
 export const Leads: CollectionConfig = {
   slug: "leads",
@@ -32,6 +32,7 @@ export const Leads: CollectionConfig = {
     { name: "details", type: "textarea", required: true, ...locked },
     { name: "link", type: "text", ...locked },
     { type: "row", fields: [{ name: "lang", label: "Language", type: "text", ...locked }, { name: "landing", label: "First page they saw", type: "text", ...locked }] },
+    { name: "channel", label: "Channel", type: "text", ...locked },
     { name: "source", label: "Came from", type: "text", ...locked },
     { name: "campaign", label: "Campaign tags", type: "text", ...locked },
   ],

@@ -8,7 +8,8 @@ import { reducedMotion } from "./motion";
 type T = Pick<Dict, "work" | "nav" | "testimonials">;
 export type Card = Pick<Project, "slug" | "title" | "kind" | "ratio" | "label" | "poster" | "posterAlt" | "video" | "industry"> & { serviceName: string };
 
-export function WorkCard({ p, t, lang }: { p: Card; t: T; lang: string }) {
+export function WorkCard({ p, t, lang, first }: { p: Card; t: T; lang: string; first?: boolean }) {
+  const [w, h] = p.ratio.split("/").map(Number);
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     // touch screens have no hover, so preview while the card is in view
@@ -24,7 +25,7 @@ export function WorkCard({ p, t, lang }: { p: Card; t: T; lang: string }) {
     <Link href={`/${lang}/work/${p.slug}`} className="card" onMouseEnter={play} onFocus={play} onMouseLeave={stop} onBlur={stop}>
       <div className="card-media" style={{ aspectRatio: p.ratio }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.poster} alt={p.posterAlt ?? ""} loading="lazy" />
+        <img src={p.poster} alt={p.posterAlt ?? ""} width={w * 80} height={h * 80} loading={first ? "eager" : "lazy"} />
         {p.video && <video ref={ref} src={p.video} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
       </div>
       <div className="card-text">
@@ -46,7 +47,7 @@ export function WorkGrid({ items, t, lang, filters = false }: { items: Card[]; t
   const list = items.filter((p) => (!kind || p.kind === kind) && (!ratio || p.ratio === ratio) && (!industry || p.industry === industry));
   const noSoftware = kind === "software" && !items.some((p) => p.kind === "software");
   const clear = () => { setKind(""); setRatio(""); setIndustry(""); };
-  const cards = list.map((p) => <WorkCard key={p.slug} p={p} t={t} lang={lang} />);
+  const cards = list.map((p, i) => <WorkCard key={p.slug} p={p} t={t} lang={lang} first={filters && i < 2} />);
   if (!filters) return <div className="work-grid">{cards}</div>;
   return (
     <>

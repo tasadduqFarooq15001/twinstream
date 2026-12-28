@@ -5,7 +5,7 @@ import { cardOf } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/work">) {
   const { lang, t } = await load(params);
-  return pageMeta(lang, "/work", t.nav.work, t.work.intro);
+  return pageMeta(lang, "/work", ...t.seo.work);
 }
 
 export default async function Work({ params }: PageProps<"/[lang]/work">) {

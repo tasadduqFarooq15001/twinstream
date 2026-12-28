@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
-import { Cta, PageHead } from "@/components/Parts";
+import { Cta, FindUs, PageHead } from "@/components/Parts";
 import { Testimonials } from "@/components/Work";
 import { load, pageMeta } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/testimonials">) {
   const { lang, t } = await load(params);
-  return pageMeta(lang, "/testimonials", t.nav.testimonials, t.testimonials.title);
+  return pageMeta(lang, "/testimonials", ...t.seo.testimonials);
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/testimonials">) {
@@ -16,6 +16,7 @@ export default async function Page({ params }: PageProps<"/[lang]/testimonials">
     <>
       <PageHead title={t.testimonials.title} pose="wave" />
       <section className="pad-s"><div className="wrap"><Testimonials t={{ work: t.work, nav: t.nav, testimonials: t.testimonials }} items={site.testimonials} /></div></section>
+      <FindUs t={t} lang={lang} site={site} />
       <Cta t={t} lang={lang} />
     </>
   );

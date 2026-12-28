@@ -3,7 +3,7 @@ import { load, pageMeta } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">) {
   const { lang, t } = await load(params);
-  return pageMeta(lang, "/contact", t.contact.title, t.contact.intro);
+  return pageMeta(lang, "/contact", ...t.seo.contact);
 }
 
 export default async function Contact({ params }: PageProps<"/[lang]/contact">) {

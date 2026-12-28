@@ -3,7 +3,7 @@ import { load, pageMeta } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/pricing">) {
   const { lang, t } = await load(params);
-  return pageMeta(lang, "/pricing", t.pricing.title, t.pricing.intro);
+  return pageMeta(lang, "/pricing", ...t.seo.pricing);
 }
 
 export default async function Pricing({ params }: PageProps<"/[lang]/pricing">) {

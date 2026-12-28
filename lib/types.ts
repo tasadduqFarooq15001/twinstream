@@ -12,6 +12,9 @@ export type Service = {
   who: string;
   problem: string;
   gets: string[];
+  /** two or three sentences that answer "what is this?" */
+  answer?: string;
+  faqs?: { q: string; a: string }[];
   example: string[];
 };
 
@@ -78,6 +81,9 @@ export type Settings = {
   tawk: string;
   ga: string;
   plausible: string;
+  google: string;
+  bing: string;
+  profiles: { name: string; url: string; line: string; checked?: string }[];
 };
 
 export const homeSections = ["streams", "software", "work", "testimonials", "process"] as const;
@@ -88,7 +94,7 @@ export type Site = {
   projects: Project[];
   testimonials: Testimonial[];
   faqs: { q: string; a: string }[];
-  team: { name: string; role: string; photo?: string }[];
+  team: { name: string; role: string; photo?: string; bio?: string; link?: string }[];
   settings: Settings;
   sections: HomeSection[];
   terms: string[];

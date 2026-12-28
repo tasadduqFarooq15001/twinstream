@@ -1,0 +1,327 @@
+{
+ "ad-editing": {
+  "answer": "Ad video editing turns raw product footage into finished ads for Meta, TikTok and YouTube. We cut one strong core video, give it several openings to test, and export it in the sizes each platform needs.",
+  "seo": {
+   "title": "Video Ad Editing for Meta, TikTok and YouTube | TwinStream",
+   "description": "Raw footage cut into ads for Meta, TikTok and YouTube, with several hooks to test and every size you need. See real examples and start a project."
+  },
+  "faqs": [
+   {
+    "q": "How long does it take to edit a video ad?",
+    "a": "Standard edits usually take 24 to 48 hours once we have your footage and brief. Longer videos, animation or many versions take more time, and we agree the date before work starts."
+   },
+   {
+    "q": "What changes the price of an ad edit?",
+    "a": "Mainly the amount of raw footage, the length of the finished ad, how many versions you need, and whether it needs animation, voiceover or AI scenes. We quote after seeing the footage."
+   },
+   {
+    "q": "What files should I send?",
+    "a": "The original camera files if you have them, plus your logo, product photos, offer, and one or two ads you like. A shared Google Drive or Dropbox folder works well."
+   },
+   {
+    "q": "Why do you make several openings?",
+    "a": "The first seconds decide whether people keep watching. Changing only the opening lets you see which one works while the rest of the ad stays the same."
+   }
+  ]
+ },
+ "ugc": {
+  "answer": "UGC videos are ads that look like something a customer filmed on a phone. We edit creator footage for ecommerce brands, choose the honest moments, and add captions and hooks that suit TikTok and Instagram.",
+  "seo": {
+   "title": "UGC Video Ad Editing for Ecommerce Brands | TwinStream",
+   "description": "UGC ads edited for ecommerce brands: honest creator clips, clear captions and several hooks to test on TikTok and Meta. Watch real examples first."
+  },
+  "faqs": [
+   {
+    "q": "Do you film the UGC or only edit it?",
+    "a": "We edit footage from you or your creators, and we can write the script and shot list they film from."
+   },
+   {
+    "q": "How many creator clips do you need?",
+    "a": "More takes give us more choice, but one creator filming the product, the use and a few different opening lines is enough for a first ad."
+   },
+   {
+    "q": "What makes a UGC ad different from a normal ad?",
+    "a": "It is filmed simply, spoken plainly and looks at home in the feed. A normal product ad is polished and speaks for the brand."
+   },
+   {
+    "q": "Can one UGC video become several ads?",
+    "a": "Yes. We keep the main part and change the opening, which gives you versions that can be compared fairly."
+   }
+  ]
+ },
+ "ai-video-ads": {
+  "answer": "AI video ads are product ads made with generated scenes and voiceover, then edited by a person. They suit brands that need new ads often and cannot film each time. We write the concept, make the scenes and check every shot.",
+  "seo": {
+   "title": "AI Video Ads for Product Brands, Human Edited | TwinStream",
+   "description": "Product ads made with AI scenes and finished by a human editor. For brands that need new ads often without a shoot. Tell us about your product."
+  },
+  "faqs": [
+   {
+    "q": "What do you need from me to make an AI ad?",
+    "a": "Clear product photos, the one benefit that matters most, your offer and your brand colors or logo."
+   },
+   {
+    "q": "Will my product look right in AI scenes?",
+    "a": "Generated scenes can get labels and small details wrong. An editor checks every shot, and we use your real product photos where accuracy matters."
+   },
+   {
+    "q": "Do AI ads need a label?",
+    "a": "Meta and TikTok both have labels for content made or heavily changed with AI, and their rules change. Tell us where the ad will run and we will prepare it with that in mind."
+   },
+   {
+    "q": "Can an AI person give a customer review?",
+    "a": "Not as a real customer. An invented review misleads buyers and is banned in the US. AI presenters can explain a product, but the words should not pretend to be a customer's experience."
+   }
+  ]
+ },
+ "short-form": {
+  "answer": "Short-form editing turns your recordings into vertical videos for Reels, TikTok and YouTube Shorts. We find the strong moments, reframe them for a phone, add captions and send clips that are ready to post.",
+  "seo": {
+   "title": "Reels, TikTok and Shorts Video Editor | TwinStream",
+   "description": "Long recordings turned into Reels, TikToks and Shorts with strong openings, captions and clean pacing. Watch our recent clips and start a project."
+  },
+  "faqs": [
+   {
+    "q": "Can you make clips from a podcast or long video?",
+    "a": "Yes. Send the full recording and we pick the moments that make sense on their own, then reframe and caption them."
+   },
+   {
+    "q": "How fast can I get my clips?",
+    "a": "Standard edits usually take 24 to 48 hours after we have the files. For regular posting we agree a schedule instead."
+   },
+   {
+    "q": "What size are the videos?",
+    "a": "Vertical 9:16, which fills the screen on Reels, TikTok and Shorts. We can also export 1:1 or 4:5 for the feed."
+   },
+   {
+    "q": "Do you add captions?",
+    "a": "Yes. Many people watch without sound, so captions are part of the edit and can follow your brand style."
+   }
+  ]
+ },
+ "youtube": {
+  "answer": "YouTube editing turns your camera files into a finished video people keep watching. We work on structure and pacing first, then add graphics, music and clean sound, and can cut Shorts from the same recording.",
+  "seo": {
+   "title": "YouTube Video Editing Service for Busy Channels | TwinStream",
+   "description": "YouTube videos edited for structure, pacing and clean sound, with graphics, thumbnails and Shorts from the same footage. Send us your next video."
+  },
+  "faqs": [
+   {
+    "q": "How long does a YouTube edit take?",
+    "a": "It depends on the length and the amount of footage. A long video with graphics takes longer than a standard 24 to 48 hour edit, so we agree a date for each one."
+   },
+   {
+    "q": "Can you match the style of my channel?",
+    "a": "Yes. Send two or three of your videos, and one you admire, and we follow the same pace, fonts and graphics."
+   },
+   {
+    "q": "Do you make thumbnails and Shorts too?",
+    "a": "Yes, both can be included. Shorts are cut from the same recording, so nothing extra has to be filmed."
+   },
+   {
+    "q": "How do I send large files?",
+    "a": "Through a shared folder such as Google Drive or Dropbox. Please send original files, not copies compressed by a messaging app."
+   }
+  ]
+ },
+ "social-media": {
+  "answer": "Social media management means we plan, design and post for you. You get a monthly plan to approve, posts and stories in your brand style, publishing on schedule and a short report you can read in a few minutes.",
+  "seo": {
+   "title": "Social Media Management for Small Businesses | TwinStream",
+   "description": "A monthly plan, designed posts and stories, publishing on schedule and a simple report. For small businesses whose accounts go quiet when it is busy."
+  },
+  "faqs": [
+   {
+    "q": "Do I approve posts before they go out?",
+    "a": "Yes. You see the plan and the posts first, and nothing is published until you agree."
+   },
+   {
+    "q": "What do you need to get started?",
+    "a": "Access to your accounts, your logo and brand rules, product photos, and any dates that matter such as launches or sales."
+   },
+   {
+    "q": "Which platforms do you manage?",
+    "a": "Tell us where your customers are. Starting with one or two platforms done well is better than five done badly."
+   },
+   {
+    "q": "Can you promise more followers?",
+    "a": "No, and be careful with anyone who does. We promise the plan, the posts and an honest report of what happened."
+   }
+  ]
+ },
+ "paid-ads": {
+  "answer": "Paid ads management covers the setup, the creative and the daily checks of your ad campaigns. Because we also make the videos, we can replace a weak ad quickly, and you get a plain report of cost and results.",
+  "seo": {
+   "title": "Paid Ads Management with In-House Creative | TwinStream",
+   "description": "Campaign setup, ad videos made in-house, regular budget checks and plain reports on cost and results. For brands that want to know what works."
+  },
+  "faqs": [
+   {
+    "q": "Is the ad budget included in your fee?",
+    "a": "No. You pay the ad platform directly from your own account, and our fee is separate."
+   },
+   {
+    "q": "Who owns the ad account?",
+    "a": "You do. We work inside your account, so the history and data stay with you."
+   },
+   {
+    "q": "How soon will I know if ads work?",
+    "a": "That depends on your budget and price. Early days show which ad gets attention; it takes more data to judge sales."
+   },
+   {
+    "q": "Can you guarantee results?",
+    "a": "No honest agency can. We can promise clear tests, regular checks and a report that shows what was spent and what came back."
+   }
+  ]
+ },
+ "shopify": {
+  "answer": "Shopify development covers the design, setup and launch of an online store your team can run without a developer. We set up products, payments and shipping, and build sections you can edit yourself.",
+  "seo": {
+   "title": "Shopify Development for Growing Brands | TwinStream",
+   "description": "Shopify stores designed, built and set up with products, payments and shipping, plus sections your own team can edit. Tell us what you sell."
+  },
+  "faqs": [
+   {
+    "q": "Can you improve my current store instead of replacing it?",
+    "a": "Yes. Often speed, product pages or checkout steps can be fixed without a new store. We look first and tell you which makes more sense."
+   },
+   {
+    "q": "What does Shopify itself cost?",
+    "a": "Shopify charges its own monthly plan and payment fees, paid directly to Shopify. Paid themes and apps are extra, and we tell you before using one."
+   },
+   {
+    "q": "Will I be able to edit the store myself?",
+    "a": "Yes. We build editable sections and show your team how to use them at handover."
+   },
+   {
+    "q": "What do you need from me?",
+    "a": "Your products, photos, prices, shipping rules, policies and brand files."
+   }
+  ]
+ },
+ "wordpress": {
+  "answer": "WordPress development gives your business a website your own team can update. We design and build the pages, move your existing content, and set up speed, security and basic search settings before launch.",
+  "seo": {
+   "title": "WordPress Development for Business Websites | TwinStream",
+   "description": "WordPress websites your team can update: design, build, content move, speed and security setup. Send us your current site and we will reply."
+  },
+  "faqs": [
+   {
+    "q": "Can you move my existing website?",
+    "a": "Yes. We move pages, posts and images, and set redirects so old links keep working."
+   },
+   {
+    "q": "Is WordPress or Shopify better for me?",
+    "a": "Shopify suits a business that mainly sells products online. WordPress suits service companies and publishers that mainly need pages and articles."
+   },
+   {
+    "q": "Who looks after updates later?",
+    "a": "WordPress and its plugins need regular updates. You can do it yourself after handover or ask us to quote for it."
+   },
+   {
+    "q": "Do I pay for hosting separately?",
+    "a": "Yes. Hosting and the domain are paid to the provider and stay in your name."
+   }
+  ]
+ },
+ "ai-automation": {
+  "answer": "AI automation connects the tools you already use so repeated work runs by itself. We map the task, build the connection, and keep a person's approval where a mistake would be expensive.",
+  "seo": {
+   "title": "AI Automation for Repeated Office Work | TwinStream",
+   "description": "Repeated work between your tools, automated with human approval where it matters and alerts when something fails. Tell us which task takes your time."
+  },
+  "faqs": [
+   {
+    "q": "Which tasks are worth automating first?",
+    "a": "The ones that happen often, follow clear steps and are easy to check, such as copying orders from email into another system."
+   },
+   {
+    "q": "Do I have to change the tools we use?",
+    "a": "Usually not. Most common tools can be connected. We check yours before giving a quote."
+   },
+   {
+    "q": "What happens if the automation makes a mistake?",
+    "a": "Important steps wait for a person to approve them, and you get an alert when something fails."
+   },
+   {
+    "q": "Do I need AI for this?",
+    "a": "Not always. If fixed rules can do the job, they are cheaper and more predictable, and we will say so."
+   }
+  ]
+ },
+ "chatbots": {
+  "answer": "Chatbot development gives your customers quick answers on your website or messaging apps. The bot is built on your own information and passes the conversation to a person when it does not know the answer.",
+  "seo": {
+   "title": "Chatbot Development for Stores and Services | TwinStream",
+   "description": "Chatbots that answer from your own information and hand over to a person when needed, on your website and messaging apps. Tell us what clients ask."
+  },
+  "faqs": [
+   {
+    "q": "What can a chatbot answer?",
+    "a": "Questions your business already has answers to: orders, delivery, opening hours, prices and policies."
+   },
+   {
+    "q": "What if the bot does not know?",
+    "a": "It should say so and pass the chat to a person, together with what was already said."
+   },
+   {
+    "q": "What do you need to build one?",
+    "a": "Your most common questions with the right answers, your policies, and access to any system it should look things up in."
+   },
+   {
+    "q": "Is a chatbot always worth it?",
+    "a": "No. If you get a few questions a day, a good FAQ page may be enough."
+   }
+  ]
+ },
+ "rag-systems": {
+  "answer": "AI document search, also called RAG, lets your team ask a question in plain language and get an answer from your own files. Each answer shows the document it came from, so people can check it.",
+  "seo": {
+   "title": "AI Document Search (RAG) for Company Files | TwinStream",
+   "description": "Ask a question and get an answer from your own policies, manuals or contracts, with a link to the source. Tell us which documents you search."
+  },
+  "faqs": [
+   {
+    "q": "What does RAG mean?",
+    "a": "Retrieval-augmented generation. The system first finds the right passages in your files, then writes an answer using only those passages."
+   },
+   {
+    "q": "How is this different from ChatGPT?",
+    "a": "A general chatbot answers from what it learned before. This searches your current documents and shows which one the answer came from."
+   },
+   {
+    "q": "Can everyone see every document?",
+    "a": "No. Access can follow roles, so people only get answers from files they are allowed to open."
+   },
+   {
+    "q": "Can the answers be wrong?",
+    "a": "Yes, any AI system can be. That is why answers show their source, and why we test with your real questions before launch."
+   }
+  ]
+ },
+ "crm-erp": {
+  "answer": "A custom CRM or ERP puts your customers, orders and stock in one system built around how your company works. We plan it with you first, then build it in stages and move your data from the old spreadsheets.",
+  "seo": {
+   "title": "Custom CRM and ERP Development | TwinStream",
+   "description": "One system for customers, orders and stock, planned around your real process and built in stages. For companies that have outgrown spreadsheets."
+  },
+  "faqs": [
+   {
+    "q": "Do I need a custom system or a ready-made one?",
+    "a": "If a ready-made product fits most of your process, start there. Custom makes sense when your team keeps working around the software."
+   },
+   {
+    "q": "How long does it take?",
+    "a": "It depends on how many parts of the business it covers. We build in stages, so the most useful part is in use before the rest is finished."
+   },
+   {
+    "q": "Can you move data from our spreadsheets?",
+    "a": "Yes. We clean and import it, then check it with you before the old files are retired."
+   },
+   {
+    "q": "What changes the price?",
+    "a": "The number of modules, user roles, connections to other tools, and the state of your current data."
+   }
+  ]
+ }
+}

@@ -58,8 +58,11 @@ export const getSite = cache(async (lang: string, t: Dict): Promise<{ t: Dict; s
     payload.findGlobal({ slug: "pages", locale, depth: 1 }),
     payload.findGlobal({ slug: "settings", locale }),
   ]);
+  // Payload answers in English where a translation is missing. A Urdu or Arabic page is better without that text.
+  const own = (v: string | null | undefined) => (v && (lang === "en" || /[\u0600-\u06ff]/.test(v)) ? v : undefined);
+  const ownSeo = (v: Parameters<typeof seoOf>[0]) => { const { title, description } = seoOf(v); return { title: own(title), description: own(description) }; };
   const site: Site = {
-    services: sv.docs.map((s) => ({ slug: s.slug, path: s.path, from: s.from, name: s.name, short: s.short, who: s.who, problem: s.problem, gets: split(s.gets), example: [s.example?.start, s.example?.work, s.example?.end].filter((x): x is string => !!x), seo: seoOf(s.seo) })),
+    services: sv.docs.map((s) => ({ slug: s.slug, path: s.path, from: s.from, name: s.name, short: s.short, who: s.who, problem: s.problem, gets: split(s.gets), answer: own(s.answer), faqs: (s.faqs ?? []).filter((f) => own(f.q)).map(({ q, a }) => ({ q, a })), example: [s.example?.start, s.example?.work, s.example?.end].filter((x): x is string => !!x), seo: ownSeo(s.seo) })),
     // checked again here, so unconfirmed client work can never reach the site
     projects: pr.docs.filter((p) => draft || p.label !== "client" || (p.madeByUs && p.permission)).map((p): Project => ({
       slug: p.slug, service: slugOf(p.service) ?? "", kind: p.kind, title: p.title, text: p.text, ratio: p.ratio, label: p.label,
@@ -70,7 +73,7 @@ export const getSite = cache(async (lang: string, t: Dict): Promise<{ t: Dict; s
       problem: p.problem ?? undefined, solution: p.solution ?? undefined, features: split(p.features), stack: p.stack ?? undefined, live: p.live ?? undefined,
       metrics: p.metrics?.map(({ value, label }) => ({ value, label })),
       shots: p.shots?.map(file).filter((m): m is Media => !!m?.url).map((m) => ({ url: m.url!, alt: m.alt, width: m.width ?? 1600, height: m.height ?? 1000 })),
-      seo: seoOf(p.seo),
+      seo: ownSeo(p.seo),
     })),
     // checked again here, so a missing permission can never reach the site
     testimonials: te.docs.filter((x) => x.permission || draft).map((x) => ({
@@ -79,9 +82,10 @@ export const getSite = cache(async (lang: string, t: Dict): Promise<{ t: Dict; s
       service: slugOf(x.service), project: slugOf(x.project), featured: !!x.featured,
     })),
     faqs: or((pages.faqs ?? []).map(({ q, a }) => ({ q, a })), t.service.faqs),
-    team: (pages.team ?? []).map((m) => ({ name: m.name, role: m.role, photo: url(m.photo) })),
+    team: (pages.team ?? []).map((m) => ({ name: m.name, role: m.role, photo: url(m.photo), bio: own(m.bio), link: m.link ?? undefined })),
     settings: {
-      email: set.email ?? "", whatsapp: (set.whatsapp ?? "").replace(/\D/g, ""), calendar: set.calendar ?? "", tawk: set.tawk ?? "", ga: set.ga ?? "", plausible: set.plausible ?? "",
+      email: set.email ?? "", whatsapp: (set.whatsapp ?? "").replace(/\D/g, ""), calendar: set.calendar ?? "", tawk: set.tawk ?? "", ga: set.ga ?? "", plausible: set.plausible ?? "", google: set.google ?? "", bing: set.bing ?? "",
+      profiles: (set.profiles ?? []).flatMap((p) => (p.show && p.url ? [{ name: p.name, url: p.url, line: p.line ?? "", checked: p.checked ?? undefined }] : [])),
       social: (set.social ?? []).flatMap((s) => (s.url ? [{ name: s.name, url: s.url }] : [])),
     },
     sections: home.sections?.length ? [...new Set(home.sections.filter((s) => s.show).map((s) => s.section))] : [...homeSections],

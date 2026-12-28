@@ -1,11 +1,12 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { Mark, Tagline, Wordmark } from "@/components/Logo";
-import { Process, Streams } from "@/components/Parts";
+import { JsonLd, Process, Streams } from "@/components/Parts";
 import { RibbonCanvas } from "@/components/RibbonCanvas";
 import { SoftwareScene } from "@/components/Scenes";
 import { Story } from "@/components/Story";
 import { Testimonials, WorkGrid } from "@/components/Work";
+import { siteUrl } from "@/content/site";
 import { load, pageMeta } from "@/lib/i18n";
 import { cardOf } from "@/lib/site";
 import type { HomeSection } from "@/lib/types";
@@ -59,6 +60,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Link className="btn" href={`/${lang}/contact`}>{t.nav.start}</Link>
         </div>
       </section>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: "TwinStream", url: siteUrl, inLanguage: lang, publisher: { "@id": `${siteUrl}/#org` } }} />
     </>
   );
 }

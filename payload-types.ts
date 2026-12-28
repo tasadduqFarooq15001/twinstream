@@ -165,6 +165,7 @@ export interface Lead {
   link?: string | null;
   lang?: string | null;
   landing?: string | null;
+  channel?: string | null;
   source?: string | null;
   campaign?: string | null;
   updatedAt: string;
@@ -290,9 +291,23 @@ export interface Service {
   who: string;
   problem: string;
   /**
+   * What the service is, for whom, and what they get. Shown at the top of the page and used by search and AI tools.
+   */
+  answer?: string | null;
+  /**
    * One per line.
    */
   gets?: string | null;
+  /**
+   * Shown above the general questions.
+   */
+  faqs?:
+    | {
+        q: string;
+        a: string;
+        id?: string | null;
+      }[]
+    | null;
   example?: {
     start?: string | null;
     work?: string | null;
@@ -385,6 +400,12 @@ export interface Post {
    */
   slug: string;
   publishedAt: string;
+  /**
+   * The real person who wrote or checked it.
+   */
+  author?: string | null;
+  service?: (number | null) | Service;
+  project?: (number | null) | Project;
   title: string;
   excerpt: string;
   cover?: (number | null) | Media;
@@ -646,6 +667,7 @@ export interface LeadsSelect<T extends boolean = true> {
   link?: T;
   lang?: T;
   landing?: T;
+  channel?: T;
   source?: T;
   campaign?: T;
   updatedAt?: T;
@@ -749,7 +771,15 @@ export interface ServicesSelect<T extends boolean = true> {
   short?: T;
   who?: T;
   problem?: T;
+  answer?: T;
   gets?: T;
+  faqs?:
+    | T
+    | {
+        q?: T;
+        a?: T;
+        id?: T;
+      };
   example?:
     | T
     | {
@@ -774,6 +804,9 @@ export interface ServicesSelect<T extends boolean = true> {
 export interface PostsSelect<T extends boolean = true> {
   slug?: T;
   publishedAt?: T;
+  author?: T;
+  service?: T;
+  project?: T;
   title?: T;
   excerpt?: T;
   cover?: T;
@@ -968,6 +1001,8 @@ export interface Page {
     | {
         name: string;
         role: string;
+        bio?: string | null;
+        link?: string | null;
         photo?: (number | null) | Media;
         id?: string | null;
       }[]
@@ -1014,6 +1049,30 @@ export interface Setting {
       }[]
     | null;
   /**
+   * Marketplace profiles. Each one appears only while it is switched on and has a link.
+   */
+  profiles?:
+    | {
+        name: string;
+        show?: boolean | null;
+        url?: string | null;
+        /**
+         * Only what the profile shows today, and whose profile it is.
+         */
+        line?: string | null;
+        checked?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Only the content value of the HTML tag Google gives you.
+   */
+  google?: string | null;
+  /**
+   * Only the content value of the msvalidate.01 tag.
+   */
+  bing?: string | null;
+  /**
    * The part after embed.tawk.to/ in the code tawk.to gives you, e.g. 65a1b2c3/1hk2m3n4
    */
   tawk?: string | null;
@@ -1059,6 +1118,8 @@ export interface PagesSelect<T extends boolean = true> {
     | {
         name?: T;
         role?: T;
+        bio?: T;
+        link?: T;
         photo?: T;
         id?: T;
       };
@@ -1091,6 +1152,18 @@ export interface SettingsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  profiles?:
+    | T
+    | {
+        name?: T;
+        show?: T;
+        url?: T;
+        line?: T;
+        checked?: T;
+        id?: T;
+      };
+  google?: T;
+  bing?: T;
   tawk?: T;
   ga?: T;
   plausible?: T;

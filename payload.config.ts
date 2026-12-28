@@ -2,7 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { resendAdapter } from "@payloadcms/email-resend";
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { EXPERIMENTAL_TableFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
 import { s3Storage } from "@payloadcms/storage-s3";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { buildConfig } from "payload";
@@ -26,7 +26,7 @@ export default buildConfig({
   secret: env.PAYLOAD_SECRET || "",
   // Tables change only through the files in cms/migrations, on every machine.
   db: postgresAdapter({ pool: { connectionString: env.DATABASE_URL || "", max: env.VERCEL ? 3 : 10 }, push: false, migrationDir: path.resolve(dir, "cms/migrations") }),
-  editor: lexicalEditor(),
+  editor: lexicalEditor({ features: ({ defaultFeatures }) => [...defaultFeatures, EXPERIMENTAL_TableFeature()] }),
   sharp,
   graphQL: { disable: true },
   upload: { limits: { fileSize: 200_000_000 } },

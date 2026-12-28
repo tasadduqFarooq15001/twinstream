@@ -6,7 +6,7 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
-export const settings: Settings = { email: "", whatsapp: "", calendar: "", social: [], tawk: "", ga: "", plausible: "" };
+export const settings: Settings = { email: "", whatsapp: "", calendar: "", social: [], tawk: "", ga: "", plausible: "", google: "", bing: "", profiles: [], };
 
 // SAMPLE PRICES in USD, requested as stand-ins. Replace before launch.
 export const services = [

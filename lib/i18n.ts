@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { siteUrl } from "@/content/site";
 import { getSite } from "./site";
 import { en, type Dict } from "@/content/en";
 import { ur } from "@/content/ur";
@@ -20,6 +21,7 @@ export async function load(params: Promise<{ lang: string }>) {
 }
 
 export function pageMeta(lang: Locale, path: string, title: string, description: string, image = "/brand/social.png"): Metadata {
+  title = title.replace(/\s*\|\s*TwinStream$/, ""); // the layout adds the brand
   return {
     title,
     description,
@@ -31,3 +33,9 @@ export function pageMeta(lang: Locale, path: string, title: string, description:
     twitter: { card: "summary_large_image" },
   };
 }
+
+/** JSON-LD for the page's place in the site. */
+export const crumbs = (lang: string, ...path: [name: string, path: string][]) => ({
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: path.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${siteUrl}/${lang}${p}` })),
+});

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Arrow, Cta, Example, PageHead, Process, ServiceRows } from "@/components/Parts";
+import { Arrow, Cta, Example, JsonLd, PageHead, Process, ServiceRows } from "@/components/Parts";
 import { Testimonials, WorkCard } from "@/components/Work";
 import { siteUrl } from "@/content/site";
-import { load, pageMeta } from "@/lib/i18n";
+import { crumbs, load, pageMeta } from "@/lib/i18n";
 import { cardOf, slugs } from "@/lib/site";
 import type { PoseName } from "@/lib/ribbons";
 
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services/[
   const { lang, t, site } = await load(params);
   const { slug } = await params;
   const hub = hubOf(slug), s = site.services.find((x) => x.slug === slug);
-  if (hub) return pageMeta(lang, `/services/${slug}`, t.hubs[hub].title, t.hubs[hub].intro);
+  if (hub) return pageMeta(lang, `/services/${slug}`, ...t.seo[hub]);
   if (!s) notFound();
   return pageMeta(lang, `/services/${slug}`, s.seo?.title ?? s.name, s.seo?.description ?? `${s.short} ${s.who}`);
 }
@@ -43,6 +43,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         )}
         <Link className="crossover" href={`/${lang}/services/${other}`}><span className="wrap"><b className="h2">{t.hubs[other].title}</b><Arrow /></span></Link>
         <Cta t={t} lang={lang} />
+        <JsonLd data={crumbs(lang, [t.nav.home, ""], [t.hubs[hub].title, `/services/${hub}`])} />
       </>
     );
   }
@@ -52,10 +53,10 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   const work = site.projects.filter((p) => p.service === s.slug);
   const said = site.testimonials.filter((x) => x.service === s.slug);
   const related = site.services.filter((x) => x.path === s.path && x.slug !== s.slug).slice(0, 4);
-  const schema = { "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.short, provider: { "@type": "Organization", name: "TwinStream", url: siteUrl }, areaServed: ["GB", "US", "EU", "AU"] };
+  const schema = { "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.answer ?? s.short, url: `${siteUrl}/${lang}/services/${s.slug}`, provider: { "@type": "Organization", name: "TwinStream", url: siteUrl }, areaServed: ["GB", "US", "EU", "AU"] };
   return (
     <>
-      <PageHead title={s.name} intro={s.short} pose={poses[i % 4]} back={{ href: `/${lang}/services/${s.path}`, label: t.hubs[s.path].title }}>
+      <PageHead title={s.name} intro={s.answer ?? s.short} pose={poses[i % 4]} back={{ href: `/${lang}/services/${s.path}`, label: t.hubs[s.path].title }}>
         <div className="head-act"><Link className="btn" href={`/${lang}/contact?service=${s.slug}`}>{t.nav.start}</Link><p>{t.service.price} <bdi>${s.from}</bdi></p></div>
       </PageHead>
       <section className="light pad">
@@ -71,12 +72,12 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       <section className="light pad"><div className="wrap"><Process t={t} /></div></section>
       <section className="pad">
         <div className="wrap duo">
-          <div><h2 className="h2">{t.service.faq}</h2><div className="faqs">{site.faqs.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div>
+          <div><h2 className="h2">{t.service.faq}</h2><div className="faqs">{[...(s.faqs ?? []), ...site.faqs].map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></div>
           <div><h2 className="h2">{t.service.related}</h2><ul className="svc-list">{related.map((r) => <li key={r.slug}><Link href={`/${lang}/services/${r.slug}`}><span>{r.name}</span><Arrow /></Link></li>)}</ul></div>
         </div>
       </section>
       <Cta t={t} lang={lang} service={s.slug} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      <JsonLd data={[schema, crumbs(lang, [t.nav.home, ""], [t.hubs[s.path].title, `/services/${s.path}`], [s.name, `/services/${s.slug}`])]} />
     </>
   );
 }
