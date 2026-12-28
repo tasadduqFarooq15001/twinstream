@@ -12,15 +12,16 @@ const names = { en: "English", ur: "اردو", ar: "العربية" };
 export type NavService = { slug: string; path: Path; name: string };
 type NavProps = { t: Dict["nav"]; lang: string; services: NavService[]; contact: { whatsapp: string; email: string; whatsappLabel: string }; allLabels: Record<Path, string> };
 
-export function Languages({ lang, label }: { lang: string; label: string }) {
-  const rest = usePathname().replace(/^\/(en|ur|ar)/, "");
+/** The footer copy is a plain group, so the page has one language landmark. */
+export function Languages({ lang, label, group }: { lang: string; label: string; group?: boolean }) {
+  const rest = usePathname().replace(/^\/(en|ur|ar)/, ""), Tag = group ? "div" : "nav";
   return (
-    <nav className="langs" aria-label={label}>
+    <Tag className="langs" role={group ? "group" : undefined} aria-label={label}>
       {Object.entries(names).map(([k, v]) => (
         // full load on purpose: language changes direction and fonts
         <a key={k} href={`/${k}${rest}`} lang={k} hrefLang={k} aria-current={k === lang ? "true" : undefined}>{v}</a>
       ))}
-    </nav>
+    </Tag>
   );
 }
 

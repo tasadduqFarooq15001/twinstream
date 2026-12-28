@@ -1,4 +1,4 @@
-import type { CollectionConfig } from "payload";
+import type { CollectionConfig, Field } from "payload";
 import { adminField, canEdit, contentAccess, drafts, hideFrom, isAdmin, lines, order, preview, seo, siteHooks, slug, videoLink, web } from "./shared";
 
 const noSales = hideFrom("sales");
@@ -68,6 +68,13 @@ export const Services: CollectionConfig = {
   ],
 };
 
+/** A client's work goes live only after both boxes are ticked. */
+const confirm = (name: string, label: string, needed: string): Field => ({
+  name, label, type: "checkbox", defaultValue: false,
+  admin: { position: "sidebar", description: "Needed before client work can be published.", condition: (d) => d.label === "client" },
+  validate: (v: unknown, { data }: { data: unknown }) => { const d = data as { _status?: string; label?: string }; return d?._status !== "published" || d?.label !== "client" || v === true || needed; },
+});
+
 export const Projects: CollectionConfig = {
   slug: "projects",
   labels: { singular: "Project", plural: "Work" },
@@ -78,6 +85,9 @@ export const Projects: CollectionConfig = {
     { name: "kind", label: "Side", type: "select", required: true, defaultValue: "video", options: paths, admin: { position: "sidebar" } },
     { name: "service", type: "relationship", relationTo: "services", required: true, admin: { position: "sidebar" } },
     { name: "label", label: "Whose work is it?", type: "select", required: true, defaultValue: "client", admin: { position: "sidebar" }, options: [{ label: "Client project", value: "client" }, { label: "Our own brand", value: "own" }, { label: "Concept (shown with a Concept label)", value: "concept" }] },
+    confirm("madeByUs", "We made it", "Tick this only if our team made the video."),
+    confirm("permission", "Client allows us to show it", "Tick this once the client has agreed."),
+    { name: "shownSince", label: "First shown here on", type: "date", defaultValue: () => new Date().toISOString(), admin: { position: "sidebar", description: "Search engines ask for this date." } },
     { name: "client", label: "Client name", type: "text", admin: { position: "sidebar", condition: (d) => d.label === "client" } },
     { name: "confidential", label: "Show as \"Confidential client\"", type: "checkbox", admin: { position: "sidebar", condition: (d) => d.label === "client" } },
     { type: "tabs", tabs: [
@@ -90,11 +100,20 @@ export const Projects: CollectionConfig = {
         { name: "video", type: "upload", relationTo: "media", filterOptions: { mimeType: { contains: "video" } } },
         videoLink(),
         { name: "sound", label: "The video has sound", type: "checkbox" },
+        { name: "seconds", label: "Length in seconds", type: "number", min: 1 },
+        { name: "clips", label: "More videos in this series", type: "array", admin: { description: "Other versions, such as a second hook." }, fields: [
+          { name: "title", type: "text", required: true, localized: true },
+          { name: "video", type: "upload", relationTo: "media", required: true, filterOptions: { mimeType: { contains: "video" } } },
+          { name: "poster", label: "Cover picture", type: "upload", relationTo: "media", required: true, filterOptions: { mimeType: { contains: "image" } } },
+        ] },
         { name: "captions", label: "Captions (.vtt file)", type: "upload", relationTo: "media", filterOptions: { mimeType: { equals: "text/vtt" } } },
         { name: "before", label: "Before version, for the comparison slider", type: "upload", relationTo: "media" },
       ] },
       { label: "Case study", fields: [
-        { name: "problem", type: "textarea", localized: true },
+        { name: "problem", label: "Goal or problem", type: "textarea", localized: true },
+        { name: "role", label: "What we did", type: "textarea", localized: true },
+        lines("decisions", "Editing decisions: hook, pacing, captions, sound, color"),
+        { name: "transcript", label: "Transcript, or what happens in the video", type: "textarea", localized: true, admin: { description: "Leave an empty line between paragraphs." } },
         { name: "solution", type: "textarea", localized: true },
         lines("features", "Main features"),
         { name: "stack", label: "Built with", type: "text" },

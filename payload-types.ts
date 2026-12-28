@@ -187,6 +187,18 @@ export interface Project {
   kind: 'video' | 'software';
   service: number | Service;
   label: 'client' | 'own' | 'concept';
+  /**
+   * Needed before client work can be published.
+   */
+  madeByUs?: boolean | null;
+  /**
+   * Needed before client work can be published.
+   */
+  permission?: boolean | null;
+  /**
+   * Search engines ask for this date.
+   */
+  shownSince?: string | null;
   client?: string | null;
   confidential?: boolean | null;
   title: string;
@@ -197,9 +209,30 @@ export interface Project {
   video?: (number | null) | Media;
   videoLink?: string | null;
   sound?: boolean | null;
+  seconds?: number | null;
+  /**
+   * Other versions, such as a second hook.
+   */
+  clips?:
+    | {
+        title: string;
+        video: number | Media;
+        poster: number | Media;
+        id?: string | null;
+      }[]
+    | null;
   captions?: (number | null) | Media;
   before?: (number | null) | Media;
   problem?: string | null;
+  role?: string | null;
+  /**
+   * One per line.
+   */
+  decisions?: string | null;
+  /**
+   * Leave an empty line between paragraphs.
+   */
+  transcript?: string | null;
   solution?: string | null;
   /**
    * One per line.
@@ -624,6 +657,9 @@ export interface ProjectsSelect<T extends boolean = true> {
   kind?: T;
   service?: T;
   label?: T;
+  madeByUs?: T;
+  permission?: T;
+  shownSince?: T;
   client?: T;
   confidential?: T;
   title?: T;
@@ -634,9 +670,21 @@ export interface ProjectsSelect<T extends boolean = true> {
   video?: T;
   videoLink?: T;
   sound?: T;
+  seconds?: T;
+  clips?:
+    | T
+    | {
+        title?: T;
+        video?: T;
+        poster?: T;
+        id?: T;
+      };
   captions?: T;
   before?: T;
   problem?: T;
+  role?: T;
+  decisions?: T;
+  transcript?: T;
   solution?: T;
   features?: T;
   stack?: T;

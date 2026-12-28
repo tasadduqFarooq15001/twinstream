@@ -60,10 +60,13 @@ export const getSite = cache(async (lang: string, t: Dict): Promise<{ t: Dict; s
   ]);
   const site: Site = {
     services: sv.docs.map((s) => ({ slug: s.slug, path: s.path, from: s.from, name: s.name, short: s.short, who: s.who, problem: s.problem, gets: split(s.gets), example: [s.example?.start, s.example?.work, s.example?.end].filter((x): x is string => !!x), seo: seoOf(s.seo) })),
-    projects: pr.docs.map((p): Project => ({
+    // checked again here, so unconfirmed client work can never reach the site
+    projects: pr.docs.filter((p) => draft || p.label !== "client" || (p.madeByUs && p.permission)).map((p): Project => ({
       slug: p.slug, service: slugOf(p.service) ?? "", kind: p.kind, title: p.title, text: p.text, ratio: p.ratio, label: p.label,
       poster: url(p.poster) ?? "", posterAlt: file(p.poster)?.alt ?? "", video: url(p.video), embed: (p.videoLink && embedOf(p.videoLink)) || undefined, captions: url(p.captions),
       sound: !!p.sound, before: url(p.before), industry: p.industry ?? undefined, client: p.confidential ? undefined : p.client ?? undefined, confidential: !!p.confidential,
+      role: p.role ?? undefined, decisions: split(p.decisions), transcript: paras(p.transcript), seconds: p.seconds ?? undefined, shownSince: p.shownSince ?? undefined,
+      clips: p.clips?.flatMap((c) => { const video = url(c.video), poster = url(c.poster); return video && poster ? [{ title: c.title, video, poster }] : []; }),
       problem: p.problem ?? undefined, solution: p.solution ?? undefined, features: split(p.features), stack: p.stack ?? undefined, live: p.live ?? undefined,
       metrics: p.metrics?.map(({ value, label }) => ({ value, label })),
       shots: p.shots?.map(file).filter((m): m is Media => !!m?.url).map((m) => ({ url: m.url!, alt: m.alt, width: m.width ?? 1600, height: m.height ?? 1000 })),

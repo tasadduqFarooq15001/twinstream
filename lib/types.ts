@@ -38,6 +38,12 @@ export type Project = {
   confidential?: boolean;
   problem?: string;
   solution?: string;
+  role?: string;
+  decisions?: string[];
+  transcript?: string[];
+  seconds?: number;
+  shownSince?: string;
+  clips?: { title: string; video: string; poster: string }[];
   features?: string[];
   stack?: string;
   live?: string;

@@ -505,7 +505,7 @@ html[dir="rtl"] .back::before { content: "\2192"; }
 .metrics div { display: flex; flex-direction: column; }
 .shots { display: grid; gap: 36px; }
 .shots img { width: 100%; height: auto; }
-@media (max-width: 899px) { .project-in { grid-template-columns: 1fr; } .player { height: auto; width: 100%; max-width: 100%; max-height: 78svh; } }
+@media (max-width: 899px) { .project-in { grid-template-columns: 1fr; } .player { height: auto; width: min(100%, 78svh * var(--ratio, 1)); max-width: 100%; } }
 .cta { padding-block: var(--gutter); border-top: 1px solid var(--rule); }
 .light + .cta { border-top: 0; }
 .cta-in { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px clamp(32px, 6vw, 120px); align-items: end; }
@@ -597,3 +597,10 @@ html[lang="ur"] .footer li a { line-height: 1.9; }
   html:not(.seen) .header .brand-mark, .page-in, .drop, .sheet[open] { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* project pages: other videos of a series, two related projects */
+.clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 28px; margin-top: 24px; }
+.clips video { width: 100%; background: #000; }
+.clips figcaption { margin-top: 10px; }
+.project-in .btn + .btn { margin-inline-start: 12px; }
+.pair { margin-top: 32px; }

@@ -51,7 +51,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
           allLabels={{ video: t.streams.allVideo, software: t.streams.allSoftware }}
         />
         <main id="main" tabIndex={-1}>{children}</main>
-        <Footer t={t} lang={lang} site={site} languages={<Languages lang={lang} label={t.nav.language} />} />
+        <Footer t={t} lang={lang} site={site} languages={<Languages lang={lang} label={t.nav.language} group />} />
         <WhatsApp number={settings.whatsapp} label={t.whatsapp} text={t.whatsappText} />
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         {(await isDraft()) && <a className="preview-exit" href="/api/preview/exit">Preview: leave</a>}
