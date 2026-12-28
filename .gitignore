@@ -45,3 +45,6 @@ next-env.d.ts
 assets-source/
 !.env.example
 *.tsbuildinfo
+
+# client names and permissions: the GitHub repository is public
+content/portfolio-review.csv
