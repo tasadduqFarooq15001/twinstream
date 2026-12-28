@@ -208,6 +208,10 @@ export interface Project {
   poster: number | Media;
   video?: (number | null) | Media;
   videoLink?: string | null;
+  /**
+   * Plays on the Work page. Without it the card shows the cover picture, so visitors never download the full video there.
+   */
+  teaser?: (number | null) | Media;
   sound?: boolean | null;
   seconds?: number | null;
   /**
@@ -669,6 +673,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   poster?: T;
   video?: T;
   videoLink?: T;
+  teaser?: T;
   sound?: T;
   seconds?: T;
   clips?:

@@ -1,6 +1,7 @@
 import * as migration_20261225_113118_initial from './20261225_113118_initial';
 import * as migration_20261225_124326_blob_storage from './20261225_124326_blob_storage';
 import * as migration_20261228_050433_project_details from './20261228_050433_project_details';
+import * as migration_20261228_060645_project_teaser from './20261228_060645_project_teaser';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261228_050433_project_details.up,
     down: migration_20261228_050433_project_details.down,
-    name: '20261228_050433_project_details'
+    name: '20261228_050433_project_details',
+  },
+  {
+    up: migration_20261228_060645_project_teaser.up,
+    down: migration_20261228_060645_project_teaser.down,
+    name: '20261228_060645_project_teaser'
   },
 ];

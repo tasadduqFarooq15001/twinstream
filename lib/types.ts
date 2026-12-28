@@ -43,6 +43,8 @@ export type Project = {
   transcript?: string[];
   seconds?: number;
   shownSince?: string;
+  /** short silent clip for cards */
+  teaser?: string;
   clips?: { title: string; video: string; poster: string }[];
   features?: string[];
   stack?: string;

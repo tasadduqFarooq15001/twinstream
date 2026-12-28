@@ -99,6 +99,7 @@ export const Projects: CollectionConfig = {
         { name: "poster", label: "Cover picture", type: "upload", relationTo: "media", required: true, filterOptions: { mimeType: { contains: "image" } } },
         { name: "video", type: "upload", relationTo: "media", filterOptions: { mimeType: { contains: "video" } } },
         videoLink(),
+        { name: "teaser", label: "Short silent clip for the cards (about 6 seconds)", type: "upload", relationTo: "media", filterOptions: { mimeType: { contains: "video" } }, admin: { description: "Plays on the Work page. Without it the card shows the cover picture, so visitors never download the full video there." } },
         { name: "sound", label: "The video has sound", type: "checkbox" },
         { name: "seconds", label: "Length in seconds", type: "number", min: 1 },
         { name: "clips", label: "More videos in this series", type: "array", admin: { description: "Other versions, such as a second hook." }, fields: [
